@@ -1,23 +1,23 @@
-> ⚠️ **HATIRLATMA: Bu README henüz doldurulmadı.**
-> Proje bitmeden önce grup üyeleri kendileri yazacak (AI üretimi olmamalı).
-> Yazınca bu uyarıyı ve tüm `TODO` satırlarını sil. Kontrol: `./scripts/check-readme.sh`
+> ⚠️ **REMINDER: This README has not been filled in yet.**
+> The group members must write it themselves before the project is submitted (it must not be AI-generated).
+> Once done, delete this notice and all `TODO` lines. Check with: `./scripts/check-readme.sh`
 
-# CMPE 343 – Proje 1
+# CMPE 343 – Project 1
 
-## Grup No
+## Group Number
 <!-- TODO -->
 
-## Grup Üyeleri
+## Group Members
 <!-- TODO -->
 
-## Proje Açıklaması
+## Project Description
 <!-- TODO -->
 
-## Uygulamanın İçeriği ve Yapılanlar
+## What the Application Contains and What Has Been Done
 <!-- TODO -->
 
-## Gerekli Kurulum
+## Required Setup
 <!-- TODO -->
 
-## Çalıştırma Adımları
+## Step-by-Step Instructions to Run
 <!-- TODO -->

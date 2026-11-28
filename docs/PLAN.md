@@ -1,38 +1,39 @@
-# CMPE 343 Proje 1 – Yol Haritası
+# CMPE 343 Project 1 – Roadmap
 
-Teslim: **7 Aralık 2026 10:00** · Demo: 9 ve 16 Aralık 2026 (B212)
+Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 
-## Yapı
+## Structure
 - `src/com/shop/model`   – User/Customer/Seller/Admin, Product, Cart, Order, Coupon, Rating
-- `src/com/shop/dao`     – JDBC erişimi (yalnızca PreparedStatement)
-- `src/com/shop/service` – iş kuralları (sepet, ödeme, kupon, undo, istatistik)
-- `src/com/shop/ui`      – konsol menüleri, renkler, ASCII animasyon
-- `src/com/shop/util`    – şifre hash, girdi doğrulama, DB bağlantısı
+- `src/com/shop/dao`     – JDBC access (PreparedStatement only)
+- `src/com/shop/service` – business rules (cart, payment, coupons, undo, statistics)
+- `src/com/shop/ui`      – console menus, colors, ASCII animation
+- `src/com/shop/util`    – password hashing, input validation, DB connection
 - `sql/`                 – schema.sql, seed.sql, export
 - `lib/`                 – mysql-connector-j jar
-- `docs/`                – plan, javadoc çıktısı, demo notları
+- `docs/`                – plan, Javadoc output, demo notes
 
-## Adımlar
-1. **Kurulum**: repo, DB (`cmpe343_proj1`), build/run scriptleri
-2. **Şema + seed**: tablolar, 45 ürün (kategori başına 15), cust/sell/admin kullanıcıları
-3. **Altyapı**: DB bağlantısı, PBKDF2 hash, girdi okuma/doğrulama, renkli konsol yardımcıları
-4. **Auth**: kayıt, giriş, çıkış, rol menüsü, üstte ad-soyad (Türkçe karakter)
-5. **Ürün**: listeleme, arama, sıralama (artan/azalan), kategori
-6. **Sepet ve satın alma**: ekle/çıkar, KDV, kargo, COD, stok düşme
-7. **Kupon ve rating**: sipariş başına 1 kupon (çark/oyun), sadece alan kişi puanlar
-8. **Seller**: ürün ekle/güncelle/sil, satış geçmişi, istatistik, başvuru
-9. **Admin**: başvuru onay/red, kullanıcı/ürün görüntüleme, sistem istatistikleri
-10. **Undo**: hesap ayarı (onaylı) ve admin işlemleri
-11. **Cila**: ASCII açılış/kapanış animasyonu, hata yönetimi (çökme yok), ekstra özellik
-12. **Teslim**: Javadoc, SQL export, 8 dk video, **README doldur (`./scripts/check-readme.sh` geçmeli)**, zip
+## Steps
+1. **Setup**: repo, DB (`cmpe343_proj1`), build/run scripts
+2. **Schema + seed**: tables, 45 products (15 per category), cust/sell/admin users
+3. **Infrastructure**: DB connection, PBKDF2 hashing, input reading/validation, colored console helpers
+4. **Auth**: register, login, logout, role menus, name/surname header (Turkish characters)
+5. **Products**: listing, search, sorting (asc/desc), categories
+6. **Cart and purchase**: add/remove, VAT, shipping, COD, stock decrease
+7. **Coupons and ratings**: one coupon per order (wheel/game), only buyers can rate
+8. **Seller**: add/update/delete own products, sales history, statistics, seller application
+9. **Admin**: approve/reject applications, view users/products, system-wide statistics
+10. **Undo**: account settings (with confirmation) and admin actions
+11. **Polish**: ASCII startup/shutdown animation, error handling (no crashes), extra features
+12. **Submission**: Javadoc, SQL export, 8-minute video, **fill in README (`./scripts/check-readme.sh` must pass)**, zip
 
-## Kararlar (grupla netleşecek)
-- Kargo ücreti ve ücretsiz kargo eşiği
-- Kupon mekanizması ve kullanım kuralları
-- Rating ölçeği (1–5?) ve ortalama hesabı
-- Seller/Admin istatistik içeriği
-- Undo için hangi alanlar/işlemler kapsamda
+## Decisions (to be agreed with the group)
+- Shipping fee and free-shipping threshold
+- Coupon mechanism and usage rules
+- Rating scale (1–5?) and average calculation
+- Content of Seller/Admin statistics
+- Which fields/actions are covered by undo
 
-## Notlar
-- README.md grup üyeleri tarafından yazılmalı, AI üretimi olmamalı (bilerek oluşturulmadı).
-- Gruptaki herkesin dosyaları aynı olmalı.
+## Notes
+- README.md must be written by the group members and must not be AI-generated (intentionally left unfilled).
+- All files must be identical across the group.
+- All project content (code, comments, docs, UI text) is in English.
