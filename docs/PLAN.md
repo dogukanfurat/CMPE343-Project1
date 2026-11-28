@@ -1,6 +1,12 @@
-# CMPE 343 Project 1 – Roadmap
+# CMPE 343 Project 1 – To-Do List
 
 Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
+
+## How to use this list
+- Tasks are in the order they should be done. Anyone can take the next free one.
+- Before starting, write your name after the task (`— @name`) and push that change, so nobody else picks it up.
+- When finished, tick the box (`[x]`).
+- Work on a branch (e.g. `feature/cart`) and merge into `main` when the task works.
 
 ## Structure
 - `src/com/shop/model`   – User/Customer/Seller/Admin, Product, Cart, Order, Coupon, Rating
@@ -12,28 +18,87 @@ Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 - `lib/`                 – mysql-connector-j jar
 - `docs/`                – plan, Javadoc output, demo notes
 
-## Steps
-1. **Setup**: repo, DB (`cmpe343_proj1`), build/run scripts
-2. **Schema + seed**: tables, 45 products (15 per category), cust/sell/admin users
-3. **Infrastructure**: DB connection, PBKDF2 hashing, input reading/validation, colored console helpers
-4. **Auth**: register, login, logout, role menus, name/surname header (Turkish characters)
-5. **Products**: listing, search, sorting (asc/desc), categories
-6. **Cart and purchase**: add/remove, VAT, shipping, COD, stock decrease
-7. **Coupons and ratings**: one coupon per order (wheel/game), only buyers can rate
-8. **Seller**: add/update/delete own products, sales history, statistics, seller application
-9. **Admin**: approve/reject applications, view users/products, system-wide statistics
-10. **Undo**: account settings (with confirmation) and admin actions
-11. **Polish**: ASCII startup/shutdown animation, error handling (no crashes), extra features
-12. **Submission**: Javadoc, SQL export, 8-minute video, **fill in README (`./scripts/check-readme.sh` must pass)**, zip
+## Done
+- [x] Repo created, package structure, README skeleton with reminder, README check script
+- [x] Database `cmpe343_proj1` created, `myuser` has access
 
-## Decisions (to be agreed with the group)
-- Shipping fee and free-shipping threshold
-- Coupon mechanism and usage rules
-- Rating scale (1–5?) and average calculation
-- Content of Seller/Admin statistics
-- Which fields/actions are covered by undo
+## To do
 
-## Notes
-- README.md must be written by the group members and must not be AI-generated (intentionally left unfilled).
-- All files must be identical across the group.
+### 1. Foundation
+- [ ] Build and run scripts (`javac`, classpath with `lib/`, UTF-8)
+- [ ] `sql/schema.sql`: users, products, cart_items, orders, order_items, coupons, ratings, undo_log
+- [ ] `sql/seed.sql`: 45 products (15 per category), users `cust/cust`, `sell/sell`, `admin/admin` (hashed passwords)
+- [ ] DB connection class (reads settings, reports connection errors clearly)
+- [ ] Password hashing (PBKDF2 with random salt)
+- [ ] Input helper: reads int/double/string/email, re-asks on invalid input, never crashes
+- [ ] Console helper: colors, headers, tables, clear screen
+
+### 2. Model
+- [ ] `User` (abstract), `Customer`, `Seller`, `Admin` (inheritance, polymorphic menu)
+- [ ] `Product` (+ category and condition enums), `CartItem`, `Order`, `OrderItem`, `Coupon`, `Rating`
+
+### 3. Auth and menus
+- [ ] Register (validation: username, password rules, names with Turkish characters)
+- [ ] Login with retry, logout
+- [ ] Role-based main menu, user's name and surname shown at the top
+
+### 4. Products
+- [ ] List products by category
+- [ ] Search by name
+- [ ] Sort by price / rating / name, ascending or descending
+
+### 5. Cart and purchase
+- [ ] Add to / remove from cart, show cart totals
+- [ ] Total calculation: price + VAT + shipping − coupon, free-shipping threshold
+- [ ] Checkout with Cash on Delivery in one DB transaction (stock check, stock decrease, order saved, cart cleared)
+- [ ] Purchase history for customers
+
+### 6. Coupons and ratings
+- [ ] Coupon won after each purchase (wheel/game), percentage or fixed amount
+- [ ] Use a coupon at checkout
+- [ ] Rate a product only if bought; update the average rating
+
+### 7. Seller
+- [ ] Apply to become a seller (status PENDING)
+- [ ] Add / update / delete own products only
+- [ ] View sales history of own products
+- [ ] View own statistics
+
+### 8. Admin
+- [ ] Approve / reject seller applications
+- [ ] View all users and all products (read-only)
+- [ ] View system-wide statistics
+
+### 9. Account settings and undo
+- [ ] Change account settings with confirmation
+- [ ] Undo account setting changes
+- [ ] Undo admin actions (own approvals/rejections)
+
+### 10. Polish
+- [ ] ASCII animation at startup and shutdown
+- [ ] Go through every menu with invalid input (negative price, bad email, letters instead of numbers); app must never crash
+- [ ] Extra features (optional, earns extra points)
+
+### 11. Submission
+- [ ] Javadoc on every class and method, generate HTML
+- [ ] Export database to `.sql` (schema + data)
+- [ ] Record the screen video (max 8 minutes, all operations)
+- [ ] Fill in README, then `./scripts/check-readme.sh` must pass
+- [ ] Get the assistant's approval of the application
+- [ ] Zip and upload by the due date (every member uploads the same files)
+
+## Decisions to agree on
+Suggested defaults in brackets; change them if the group prefers.
+- [ ] Shipping fee and free-shipping threshold [50 TL, free above 500 TL]
+- [ ] Coupon mechanism and usage rules [random 5–20% or 25–100 TL, one use]
+- [ ] Rating scale and average [integer 1–5, simple average]
+- [ ] Seller statistics [total sales, revenue, best-selling product]
+- [ ] Admin statistics [user count, total revenue, sales per category]
+- [ ] What undo covers [account settings, admin approve/reject]
+
+## Rules
 - All project content (code, comments, docs, UI text) is in English.
+- Every class and method has Javadoc.
+- SQL only through PreparedStatement (no string concatenation).
+- README.md is written by the group members, not AI-generated.
+- All files must be identical across the group at submission.
