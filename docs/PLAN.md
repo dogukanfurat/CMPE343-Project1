@@ -34,8 +34,8 @@ Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 - [x] Console helper (`util/ConsoleUtil`): colors, headers, tables
 
 ### 2. Model
-- [ ] `User` (abstract), `Customer`, `Seller`, `Admin` (inheritance, polymorphic menu)
-- [ ] `Product` (+ category and condition enums), `CartItem`, `Order`, `OrderItem`, `Coupon`, `Rating`
+- [ ] `User` (abstract), `Customer`, `Seller`, `Admin` (inheritance, polymorphic menu) — @yagmurclkn-hub
+- [ ] `Product` (+ category and condition enums), `CartItem`, `Order`, `OrderItem`, `Coupon`, `Rating` — @yagmurclkn-hub
 
 ### 3. Auth and menus
 - [ ] Register (validation: username, password rules, names with Turkish characters)
