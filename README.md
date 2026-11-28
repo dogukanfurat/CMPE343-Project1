@@ -1,19 +1,23 @@
+> ⚠️ **HATIRLATMA: Bu README henüz doldurulmadı.**
+> Proje bitmeden önce grup üyeleri kendileri yazacak (AI üretimi olmamalı).
+> Yazınca bu uyarıyı ve tüm `TODO` satırlarını sil. Kontrol: `./scripts/check-readme.sh`
+
 # CMPE 343 – Proje 1
 
 ## Grup No
-<!-- TODO: grup numarası -->
+<!-- TODO -->
 
 ## Grup Üyeleri
-<!-- TODO: ad, soyad, öğrenci no -->
+<!-- TODO -->
 
 ## Proje Açıklaması
-<!-- TODO: grup üyeleri yazacak -->
+<!-- TODO -->
 
 ## Uygulamanın İçeriği ve Yapılanlar
-<!-- TODO: grup üyeleri yazacak -->
+<!-- TODO -->
 
 ## Gerekli Kurulum
-<!-- TODO: Java sürümü, MySQL, veritabanı, kullanıcılar -->
+<!-- TODO -->
 
 ## Çalıştırma Adımları
-<!-- TODO: adım adım -->
+<!-- TODO -->

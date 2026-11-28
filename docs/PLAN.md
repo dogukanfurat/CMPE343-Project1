@@ -24,7 +24,7 @@ Teslim: **7 Aralık 2026 10:00** · Demo: 9 ve 16 Aralık 2026 (B212)
 9. **Admin**: başvuru onay/red, kullanıcı/ürün görüntüleme, sistem istatistikleri
 10. **Undo**: hesap ayarı (onaylı) ve admin işlemleri
 11. **Cila**: ASCII açılış/kapanış animasyonu, hata yönetimi (çökme yok), ekstra özellik
-12. **Teslim**: Javadoc, SQL export, 8 dk video, README (grup yazar), zip
+12. **Teslim**: Javadoc, SQL export, 8 dk video, **README doldur (`./scripts/check-readme.sh` geçmeli)**, zip
 
 ## Kararlar (grupla netleşecek)
 - Kargo ücreti ve ücretsiz kargo eşiği
