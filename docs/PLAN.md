@@ -29,9 +29,9 @@ Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 - [x] `sql/schema.sql`: users, products, cart_items, orders, order_items, coupons, ratings, undo_log
 - [x] `sql/seed.sql`: 45 products (15 per category), users `cust/cust`, `sell/sell`, `admin/admin` (hashed passwords)
 - [x] DB connection class (`util/DatabaseConnection`, optional `config.local.properties`, clear error messages)
-- [ ] Password hashing (PBKDF2 with random salt)
-- [ ] Input helper: reads int/double/string/email, re-asks on invalid input, never crashes
-- [ ] Console helper: colors, headers, tables, clear screen
+- [x] Password hashing (`util/PasswordUtil`, PBKDF2, same format as the seed data)
+- [x] Input helper (`util/InputHelper`, `util/Validator`): reads int/decimal/string/yes-no/password, re-asks on invalid input
+- [x] Console helper (`util/ConsoleUtil`): colors, headers, tables
 
 ### 2. Model
 - [ ] `User` (abstract), `Customer`, `Seller`, `Admin` (inheritance, polymorphic menu)

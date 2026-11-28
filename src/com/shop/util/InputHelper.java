@@ -1,0 +1,134 @@
+package com.shop.util;
+
+import java.io.Console;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.util.Scanner;
+import java.util.function.Predicate;
+
+/**
+ * Reads user input from the console. Every method keeps asking until the
+ * input is valid, so invalid input never crashes the application.
+ *
+ * <p>If the input stream is closed (Ctrl+D), the methods throw
+ * {@link java.util.NoSuchElementException}; the caller should end the program cleanly.</p>
+ */
+public final class InputHelper {
+
+    private static final Scanner SCANNER = new Scanner(System.in, StandardCharsets.UTF_8);
+
+    private InputHelper() {
+    }
+
+    /**
+     * Reads one line of text (may be empty).
+     *
+     * @param prompt text shown before the cursor
+     * @return the trimmed line
+     */
+    public static String readLine(String prompt) {
+        System.out.print(prompt);
+        System.out.flush();
+        return SCANNER.nextLine().trim();
+    }
+
+    /** Reads a line that must not be empty. */
+    public static String readNonEmpty(String prompt) {
+        return readMatching(prompt, s -> !s.isEmpty(), "Input cannot be empty.");
+    }
+
+    /**
+     * Reads a line that satisfies a rule.
+     *
+     * @param prompt       text shown before the cursor
+     * @param rule         returns true for acceptable input
+     * @param errorMessage shown when the rule fails
+     * @return the accepted line
+     */
+    public static String readMatching(String prompt, Predicate<String> rule, String errorMessage) {
+        while (true) {
+            String line = readLine(prompt);
+            if (rule.test(line)) {
+                return line;
+            }
+            ConsoleUtil.error(errorMessage);
+        }
+    }
+
+    /**
+     * Reads an integer within a range.
+     *
+     * @param prompt text shown before the cursor
+     * @param min    smallest accepted value
+     * @param max    largest accepted value
+     * @return the accepted number
+     */
+    public static int readInt(String prompt, int min, int max) {
+        while (true) {
+            String line = readLine(prompt);
+            try {
+                int value = Integer.parseInt(line);
+                if (value >= min && value <= max) {
+                    return value;
+                }
+            } catch (NumberFormatException ignored) {
+                // falls through to the error message
+            }
+            ConsoleUtil.error("Please enter a whole number between " + min + " and " + max + ".");
+        }
+    }
+
+    /**
+     * Reads a decimal number that is not below a minimum. A comma is accepted as the decimal separator.
+     *
+     * @param prompt text shown before the cursor
+     * @param min    smallest accepted value
+     * @return the accepted number
+     */
+    public static BigDecimal readDecimal(String prompt, BigDecimal min) {
+        while (true) {
+            String line = readLine(prompt).replace(',', '.');
+            try {
+                BigDecimal value = new BigDecimal(line);
+                if (value.compareTo(min) >= 0) {
+                    return value;
+                }
+            } catch (NumberFormatException ignored) {
+                // falls through to the error message
+            }
+            ConsoleUtil.error("Please enter a number that is at least " + min + ".");
+        }
+    }
+
+    /** Asks a yes/no question; accepts y/yes/n/no (case-insensitive). */
+    public static boolean readYesNo(String prompt) {
+        while (true) {
+            String line = readLine(prompt + " (y/n): ").toLowerCase();
+            if (line.equals("y") || line.equals("yes")) {
+                return true;
+            }
+            if (line.equals("n") || line.equals("no")) {
+                return false;
+            }
+            ConsoleUtil.error("Please answer y or n.");
+        }
+    }
+
+    /**
+     * Reads a password. The typed characters are hidden when a real terminal is available.
+     *
+     * @param prompt text shown before the cursor
+     * @return the typed password
+     */
+    public static String readPassword(String prompt) {
+        Console console = System.console();
+        if (console != null) {
+            char[] chars = console.readPassword(prompt);
+            if (chars == null) {
+                throw new java.util.NoSuchElementException("Input closed");
+            }
+            return new String(chars);
+        }
+        return readLine(prompt);
+    }
+}
