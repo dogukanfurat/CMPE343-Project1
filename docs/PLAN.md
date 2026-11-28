@@ -25,8 +25,8 @@ Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 ## To do
 
 ### 1. Foundation
-- [ ] Build and run scripts (`javac`, classpath with `lib/`, UTF-8)
-- [ ] `sql/schema.sql`: users, products, cart_items, orders, order_items, coupons, ratings, undo_log
+- [x] Build and run scripts (`scripts/build.sh`, `scripts/run.sh`, `scripts/setup-db.sh`)
+- [x] `sql/schema.sql`: users, products, cart_items, orders, order_items, coupons, ratings, undo_log
 - [ ] `sql/seed.sql`: 45 products (15 per category), users `cust/cust`, `sell/sell`, `admin/admin` (hashed passwords)
 - [ ] DB connection class (reads settings, reports connection errors clearly)
 - [ ] Password hashing (PBKDF2 with random salt)
