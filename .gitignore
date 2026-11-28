@@ -1,0 +1,9 @@
+out/
+*.class
+.idea/
+*.iml
+.vscode/
+*.log
+.DS_Store
+# yerel DB ayarları (şifre içerebilir)
+config.local.properties
