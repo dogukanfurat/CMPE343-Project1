@@ -1,0 +1,91 @@
+package com.shop.util;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.Properties;
+
+/**
+ * Provides JDBC connections to the application's MySQL database.
+ *
+ * <p>By default the connection uses the course settings
+ * ({@code myuser@localhost}, database {@code cmpe343_proj1}). To override them,
+ * create a {@code config.local.properties} file in the project root (it is ignored by git)
+ * with any of the keys {@code db.url}, {@code db.user} and {@code db.password}.</p>
+ */
+public final class DatabaseConnection {
+
+    private static final String DEFAULT_URL =
+            "jdbc:mysql://localhost:3306/cmpe343_proj1"
+            + "?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_turkish_ci";
+    private static final String DEFAULT_USER = "myuser";
+    private static final String DEFAULT_PASSWORD = "1234";
+    private static final Path CONFIG_FILE = Path.of("config.local.properties");
+
+    private static final Properties SETTINGS = loadSettings();
+
+    private DatabaseConnection() {
+    }
+
+    /**
+     * Opens a new connection to the database. The caller must close it
+     * (preferably with try-with-resources).
+     *
+     * @return an open connection
+     * @throws SQLException if the database cannot be reached; the message explains the likely cause
+     */
+    public static Connection getConnection() throws SQLException {
+        String url = SETTINGS.getProperty("db.url", DEFAULT_URL);
+        String user = SETTINGS.getProperty("db.user", DEFAULT_USER);
+        String password = SETTINGS.getProperty("db.password", DEFAULT_PASSWORD);
+        try {
+            return DriverManager.getConnection(url, user, password);
+        } catch (SQLException e) {
+            throw new SQLException(describe(e), e.getSQLState(), e.getErrorCode(), e);
+        }
+    }
+
+    /**
+     * Checks whether the database can be reached.
+     *
+     * @return {@code true} if a connection could be opened, {@code false} otherwise
+     */
+    public static boolean isAvailable() {
+        try (Connection ignored = getConnection()) {
+            return true;
+        } catch (SQLException e) {
+            return false;
+        }
+    }
+
+    private static Properties loadSettings() {
+        Properties props = new Properties();
+        if (Files.isReadable(CONFIG_FILE)) {
+            try (InputStream in = Files.newInputStream(CONFIG_FILE)) {
+                props.load(in);
+            } catch (IOException e) {
+                System.err.println("Could not read " + CONFIG_FILE + ", using default settings.");
+            }
+        }
+        return props;
+    }
+
+    private static String describe(SQLException e) {
+        int code = e.getErrorCode();
+        if (code == 1045) {
+            return "Access denied: check the database user name and password.";
+        }
+        if (code == 1044 || code == 1049) {
+            return "Database 'cmpe343_proj1' is missing or the user has no access to it. "
+                    + "Create it and grant access (see docs/PLAN.md).";
+        }
+        if (e.getSQLState() != null && e.getSQLState().startsWith("08")) {
+            return "Cannot reach the MySQL server on localhost:3306. Is MySQL running?";
+        }
+        return "Database error: " + e.getMessage();
+    }
+}
