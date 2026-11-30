@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Compiles all Java sources into out/ (UTF-8, JDBC driver on the classpath).
 cd "$(dirname "$0")/.." || exit 1
-mapfile -t SOURCES < <(find src -name '*.java')
-if [ ${#SOURCES[@]} -eq 0 ]; then
+# Note: "mapfile" is not used because the default bash on macOS (3.2) does not have it.
+SOURCES=$(find src -name '*.java')
+if [ -z "$SOURCES" ]; then
   echo "No Java sources found in src/ yet." >&2
   exit 1
 fi
 rm -rf out && mkdir -p out
-javac -encoding UTF-8 -cp "lib/*" -d out "${SOURCES[@]}" && echo "Build successful."
+# $SOURCES is intentionally unquoted so that each file path becomes its own argument.
+javac -encoding UTF-8 -cp "lib/*" -d out $SOURCES && echo "Build successful."
