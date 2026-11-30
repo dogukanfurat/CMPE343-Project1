@@ -75,7 +75,7 @@ Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 - [ ] Undo admin actions (own approvals/rejections)
 
 ### 10. Polish
-- [ ] ASCII animation at startup and shutdown
+- [ ] ASCII animation at startup and shutdown — @zeyeceyildirim-dev
 - [ ] Go through every menu with invalid input (negative price, bad email, letters instead of numbers); app must never crash
 - [ ] Extra features (optional, earns extra points)
 
