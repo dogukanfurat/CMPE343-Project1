@@ -72,7 +72,12 @@ public final class Animation {
             for (int i = 0; i < BAR_WIDTH; i++) {
                 bar = bar + (i < filled ? "#" : " ");
             }
-            System.out.print("\r" + ConsoleUtil.YELLOW + label + " [" + bar + "] " + percent + "%"
+            // Pad the percentage to a fixed width so no old characters stay when the text gets shorter.
+            String percentText = percent + "%";
+            while (percentText.length() < 4) {
+                percentText = percentText + " ";
+            }
+            System.out.print("\r" + ConsoleUtil.YELLOW + label + " [" + bar + "] " + percentText
                     + ConsoleUtil.RESET);
             System.out.flush();
             pause(BAR_STEP_DELAY_MS);
