@@ -1,5 +1,6 @@
 package com.shop;
 
+import com.shop.ui.Animation;
 import com.shop.util.ConsoleUtil;
 import com.shop.util.DatabaseConnection;
 import java.io.PrintStream;
@@ -23,8 +24,7 @@ public final class Main {
      */
     public static void main(String[] args) {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
-        ConsoleUtil.clear();
-        ConsoleUtil.header("CMPE 343 E-Commerce");
+        Animation.playStartup();
 
         try (Connection ignored = DatabaseConnection.getConnection()) {
             ConsoleUtil.success("Database connection OK.");
@@ -40,5 +40,6 @@ public final class Main {
             System.out.println();
             ConsoleUtil.info("Input closed. Goodbye!");
         }
+        Animation.playShutdown();
     }
 }
