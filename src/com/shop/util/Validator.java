@@ -12,7 +12,7 @@ public final class Validator {
     private static final Pattern USERNAME = Pattern.compile("^[A-Za-z0-9_]{3,30}$");
     private static final Pattern NAME = Pattern.compile("^\\p{L}[\\p{L} '\\-]{0,48}\\p{L}$");
     private static final Pattern EMAIL = Pattern.compile("^[\\w.+\\-]+@[\\w\\-]+(\\.[\\w\\-]+)+$");
-    private static final int MIN_PASSWORD_LENGTH = 4;
+    private static final int MIN_PASSWORD_LENGTH = 6;
 
     private Validator() {
     }
@@ -27,9 +27,20 @@ public final class Validator {
         return s != null && NAME.matcher(s.trim()).matches();
     }
 
-    /** @return true if the password is long enough */
+    /**
+     * Rule for new passwords: at least {@link #minPasswordLength()} characters and at least one letter.
+     * The rule is only checked at registration, so older accounts with shorter passwords can still log in.
+     *
+     * @param s the password to check
+     * @return true if the password follows the rule
+     */
     public static boolean isValidPassword(String s) {
-        return s != null && s.length() >= MIN_PASSWORD_LENGTH;
+        return s != null && s.length() >= MIN_PASSWORD_LENGTH && s.chars().anyMatch(Character::isLetter);
+    }
+
+    /** @return a one-line description of the password rule, for prompts and error messages */
+    public static String passwordRule() {
+        return "at least " + MIN_PASSWORD_LENGTH + " characters, including at least one letter";
     }
 
     /** @return true for a well-formed e-mail address */

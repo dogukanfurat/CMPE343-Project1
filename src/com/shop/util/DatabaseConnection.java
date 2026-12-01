@@ -74,6 +74,23 @@ public final class DatabaseConnection {
         return props;
     }
 
+    /** Extracts "host:port" from a JDBC URL such as jdbc:mysql://localhost:3306/db?x=y. */
+    private static String serverOf(String url) {
+        int start = url.indexOf("//");
+        if (start < 0) {
+            return url;
+        }
+        String rest = url.substring(start + 2);
+        int end = rest.length();
+        for (char c : new char[] {'/', '?'}) {
+            int i = rest.indexOf(c);
+            if (i >= 0 && i < end) {
+                end = i;
+            }
+        }
+        return rest.substring(0, end);
+    }
+
     private static String describe(SQLException e) {
         int code = e.getErrorCode();
         if (code == 1045) {
@@ -84,7 +101,8 @@ public final class DatabaseConnection {
                     + "Create it and grant access (see docs/PLAN.md).";
         }
         if (e.getSQLState() != null && e.getSQLState().startsWith("08")) {
-            return "Cannot reach the MySQL server on localhost:3306. Is MySQL running?";
+            return "Cannot reach the MySQL server on " + serverOf(SETTINGS.getProperty("db.url", DEFAULT_URL))
+                    + ". Is MySQL running?";
         }
         return "Database error: " + e.getMessage();
     }

@@ -33,6 +33,11 @@ public final class ConsoleUtil {
         }
     }
 
+    /** Waits for Enter, so a message stays readable before the screen is cleared. */
+    public static void pause() {
+        InputHelper.readLine("Press Enter to continue...");
+    }
+
     /** Prints a green success message. */
     public static void success(String message) {
         System.out.println(GREEN + "✔ " + message + RESET);
