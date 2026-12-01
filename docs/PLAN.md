@@ -38,9 +38,9 @@ Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 - [x] `Product` (+ category and condition enums), `CartItem`, `Order`, `OrderItem`, `Coupon`, `Rating` — @yagmurclkn-hub
 
 ### 3. Auth and menus
-- [ ] Register (validation: username, password rules, names with Turkish characters)
-- [ ] Login with retry, logout
-- [ ] Role-based main menu, user's name and surname shown at the top
+- [x] Register (validation: username, password rules, names with Turkish characters) — @dogukanfurat
+- [x] Login with retry, logout — @dogukanfurat
+- [x] Role-based main menu, user's name and surname shown at the top — @dogukanfurat
 
 ### 4. Products
 - [ ] List products by category

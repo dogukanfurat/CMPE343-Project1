@@ -1,6 +1,9 @@
 package com.shop;
 
+import com.shop.model.User;
 import com.shop.ui.Animation;
+import com.shop.ui.AuthMenu;
+import com.shop.ui.MainMenu;
 import com.shop.util.ConsoleUtil;
 import com.shop.util.DatabaseConnection;
 import java.io.PrintStream;
@@ -34,8 +37,12 @@ public final class Main {
         }
 
         try {
-            // TODO: show the login/register screen and role menus (see docs/PLAN.md, section 3).
-            ConsoleUtil.info("Login and menus are not implemented yet.");
+            AuthMenu authMenu = new AuthMenu();
+            MainMenu mainMenu = new MainMenu();
+            User user;
+            while ((user = authMenu.show()) != null) {
+                mainMenu.show(user);
+            }
         } catch (NoSuchElementException e) {
             System.out.println();
             ConsoleUtil.info("Input closed. Goodbye!");

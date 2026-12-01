@@ -1,0 +1,51 @@
+package com.shop.ui;
+
+import com.shop.model.Role;
+import com.shop.model.SellerStatus;
+import com.shop.model.User;
+import com.shop.util.ConsoleUtil;
+import com.shop.util.InputHelper;
+import java.util.ArrayList;
+
+/**
+ * The menu shown after login. The options come from the user object, so every role
+ * automatically sees its own menu (polymorphism).
+ */
+public class MainMenu {
+
+    /**
+     * Shows the menu until the user logs out.
+     *
+     * @param user the logged-in user
+     */
+    public void show(User user) {
+        while (true) {
+            ConsoleUtil.clear();
+            ConsoleUtil.header(user.getFullName() + "  [" + user.getRole() + "]");
+            showSellerApplicationStatus(user);
+            ArrayList<String> options = user.getMenuOptions();
+            for (int i = 0; i < options.size(); i++) {
+                System.out.println("  " + (i + 1) + ") " + options.get(i));
+            }
+            System.out.println("  0) Logout");
+            int choice = InputHelper.readInt("Your choice: ", 0, options.size());
+            if (choice == 0) {
+                return;
+            }
+            ConsoleUtil.warning("\"" + options.get(choice - 1) + "\" is not implemented yet.");
+            ConsoleUtil.pause();
+        }
+    }
+
+    /** Tells a customer what happened to their seller application, if there is one. */
+    private void showSellerApplicationStatus(User user) {
+        if (user.getRole() != Role.CUSTOMER) {
+            return;
+        }
+        if (user.getSellerStatus() == SellerStatus.PENDING) {
+            ConsoleUtil.info("Your seller application is waiting for admin approval.");
+        } else if (user.getSellerStatus() == SellerStatus.REJECTED) {
+            ConsoleUtil.warning("Your seller application was rejected. You can apply again.");
+        }
+    }
+}
