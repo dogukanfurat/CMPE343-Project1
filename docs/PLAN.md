@@ -35,7 +35,7 @@ Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 
 ### 2. Model
 - [x] `User` (abstract), `Customer`, `Seller`, `Admin` (inheritance, polymorphic menu) — @yagmurclkn-hub
-- [ ] `Product` (+ category and condition enums), `CartItem`, `Order`, `OrderItem`, `Coupon`, `Rating` — @yagmurclkn-hub
+- [x] `Product` (+ category and condition enums), `CartItem`, `Order`, `OrderItem`, `Coupon`, `Rating` — @yagmurclkn-hub
 
 ### 3. Auth and menus
 - [ ] Register (validation: username, password rules, names with Turkish characters)
