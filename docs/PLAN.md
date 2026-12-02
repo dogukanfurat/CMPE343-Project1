@@ -43,15 +43,15 @@ Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 - [x] Role-based main menu, user's name and surname shown at the top — @dogukanfurat
 
 ### 4. Products
-- [ ] List products by category
-- [ ] Search by name
-- [ ] Sort by price / rating / name, ascending or descending
+- [ ] List products by category - @spagettisosu
+- [ ] Search by name - @spagettisosu
+- [ ] Sort by price / rating / name, ascending or descending - @spagettisosu
 
 ### 5. Cart and purchase
-- [ ] Add to / remove from cart, show cart totals
-- [ ] Total calculation: price + VAT + shipping − coupon, free-shipping threshold
-- [ ] Checkout with Cash on Delivery in one DB transaction (stock check, stock decrease, order saved, cart cleared)
-- [ ] Purchase history for customers
+- [ ] Add to / remove from cart, show cart totals - @spagettisosu
+- [ ] Total calculation: price + VAT + shipping − coupon, free-shipping threshold - @spagettisosu
+- [ ] Checkout with Cash on Delivery in one DB transaction (stock check, stock decrease, order saved, cart cleared) - @spagettisosu
+- [ ] Purchase history for customers - @spagettisosu
 
 ### 6. Coupons and ratings
 - [ ] Coupon won after each purchase (wheel/game), percentage or fixed amount
