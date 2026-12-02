@@ -32,8 +32,27 @@ public class MainMenu {
             if (choice == 0) {
                 return;
             }
-            ConsoleUtil.warning("\"" + options.get(choice - 1) + "\" is not implemented yet.");
-            ConsoleUtil.pause();
+            handle(user, options.get(choice - 1));
+        }
+    }
+
+    /**
+     * Opens the screen that belongs to a menu option.
+     * The labels must match the ones in {@code Customer.getMenuOptions()} and its subclasses.
+     *
+     * @param user   the logged-in user
+     * @param option the label of the chosen option
+     */
+    private void handle(User user, String option) {
+        switch (option) {
+            case "Browse, search and sort products" -> new ProductMenu().show(user);
+            case "My shopping cart" -> new CartMenu().show(user);
+            case "Checkout" -> new CheckoutMenu().show(user);
+            case "My purchase history" -> new PurchaseHistoryMenu().show(user);
+            default -> {
+                ConsoleUtil.warning("\"" + option + "\" is not implemented yet.");
+                ConsoleUtil.pause();
+            }
         }
     }
 
