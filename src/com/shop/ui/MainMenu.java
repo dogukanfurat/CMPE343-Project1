@@ -49,6 +49,12 @@ public class MainMenu {
             case "My shopping cart" -> new CartMenu().show(user);
             case "Checkout" -> new CheckoutMenu().show(user);
             case "My purchase history" -> new PurchaseHistoryMenu().show(user);
+            case "Apply to become a seller" -> new SellerMenu().applyForSeller(user);
+            case "Add a product" -> new SellerMenu().addProduct(user);
+            case "Update my products" -> new SellerMenu().updateProducts(user);
+            case "Delete a product" -> new SellerMenu().deleteProduct(user);
+            case "Sales history of my products" -> new SellerMenu().showSalesHistory(user);
+            case "My seller statistics" -> new SellerMenu().showStatistics(user);
             default -> {
                 ConsoleUtil.warning("\"" + option + "\" is not implemented yet.");
                 ConsoleUtil.pause();

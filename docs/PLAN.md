@@ -59,10 +59,10 @@ Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 - [ ] Rate a product only if bought; update the average rating — @yagmurclkn-hub
 
 ### 7. Seller
-- [ ] Apply to become a seller (status PENDING) — @zeyeceyildirim-dev
-- [ ] Add / update / delete own products only — @zeyeceyildirim-dev
-- [ ] View sales history of own products — @zeyeceyildirim-dev
-- [ ] View own statistics — @zeyeceyildirim-dev
+- [x] Apply to become a seller (status PENDING) — @zeyeceyildirim-dev
+- [x] Add / update / delete own products only — @zeyeceyildirim-dev
+- [x] View sales history of own products — @zeyeceyildirim-dev
+- [x] View own statistics — @zeyeceyildirim-dev
 
 ### 8. Admin
 - [ ] Approve / reject seller applications — @zeyeceyildirim-dev
