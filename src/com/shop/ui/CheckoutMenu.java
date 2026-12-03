@@ -5,6 +5,7 @@ import com.shop.model.Coupon;
 import com.shop.model.Order;
 import com.shop.model.User;
 import com.shop.service.CartService;
+import com.shop.service.CouponService;
 import com.shop.service.OrderService;
 import com.shop.service.ShopException;
 import com.shop.util.ConsoleUtil;
@@ -21,6 +22,8 @@ public class CheckoutMenu {
     private final CartService cartService = new CartService();
     /** Places the order. */
     private final OrderService orderService = new OrderService();
+    /** Reads the user's coupons. */
+    private final CouponService couponService = new CouponService();
 
     /**
      * Shows the checkout screen once.
@@ -52,6 +55,7 @@ public class CheckoutMenu {
             order = orderService.checkout(user, coupon);
             ConsoleUtil.success("Order #" + order.getOrderId() + " placed. Please pay "
                     + ShopFormat.money(order.getTotal()) + " on delivery.");
+            new WheelOfFortune().play(user, order);
         } catch (ShopException e) {
             ConsoleUtil.error(e.getMessage());
             ConsoleUtil.info("Nothing was charged and your cart is unchanged.");
@@ -63,15 +67,25 @@ public class CheckoutMenu {
     }
 
     /**
-     * Lets the user pick a coupon for this order.
-     * Coupon selection belongs to the coupons task (PLAN.md section 6);
-     * until it is added, no coupon is used.
+     * Lets the user pick one of his/her unused coupons for this order.
      *
      * @param user the logged-in user
      * @return the chosen unused coupon, or {@code null} for none
+     * @throws SQLException if the coupons cannot be read
      */
-    private Coupon chooseCoupon(User user) {
-        return null;
+    private Coupon chooseCoupon(User user) throws SQLException {
+        ArrayList<Coupon> coupons = couponService.getUsableCoupons(user);
+        if (coupons.isEmpty()) {
+            return null;
+        }
+        System.out.println();
+        ConsoleUtil.info("You have " + coupons.size() + " coupon(s):");
+        for (int i = 0; i < coupons.size(); i++) {
+            System.out.println("  " + (i + 1) + ") " + coupons.get(i).getDescription());
+        }
+        System.out.println("  0) Do not use a coupon");
+        int choice = InputHelper.readInt("Coupon: ", 0, coupons.size());
+        return choice == 0 ? null : coupons.get(choice - 1);
     }
 
     /**

@@ -41,6 +41,30 @@ public abstract class Coupon {
     }
 
     /**
+     * Creates the right kind of coupon for a type code read from the database.
+     * "PERCENT" gives a {@link PercentageCoupon}, "FIXED" gives a {@link FixedAmountCoupon}.
+     *
+     * @param typeCode          "PERCENT" or "FIXED"
+     * @param couponId          the coupon's id; 0 for a coupon not saved yet
+     * @param userId            the id of the customer who owns the coupon
+     * @param value             the percentage or the amount of the discount
+     * @param used              whether the coupon has already been used
+     * @param earnedFromOrderId the order that won this coupon, or {@code null}
+     * @return the new coupon object
+     * @throws IllegalArgumentException if the type code is unknown or the value is invalid
+     */
+    public static Coupon create(String typeCode, int couponId, int userId, BigDecimal value,
+                                boolean used, Integer earnedFromOrderId) {
+        if ("PERCENT".equals(typeCode)) {
+            return new PercentageCoupon(couponId, userId, value, used, earnedFromOrderId);
+        }
+        if ("FIXED".equals(typeCode)) {
+            return new FixedAmountCoupon(couponId, userId, value, used, earnedFromOrderId);
+        }
+        throw new IllegalArgumentException("Unknown coupon type: " + typeCode);
+    }
+
+    /**
      * Calculates the discount this coupon gives on an amount. The discount is
      * never larger than the amount itself.
      *
