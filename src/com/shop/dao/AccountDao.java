@@ -112,20 +112,20 @@ public class AccountDao {
             try {
                 boolean changed = update(connection, record.getActionType(), userId,
                         record.getNewValue(), record.getOldValue());
-                int marked = 0;
-                if (changed) {
-                    try (PreparedStatement statement = connection.prepareStatement(MARK_UNDONE)) {
-                        statement.setInt(1, record.getLogId());
-                        statement.setInt(2, userId);
-                        marked = statement.executeUpdate();
-                    }
+                int marked;
+                try (PreparedStatement statement = connection.prepareStatement(MARK_UNDONE)) {
+                    statement.setInt(1, record.getLogId());
+                    statement.setInt(2, userId);
+                    marked = statement.executeUpdate();
                 }
-                if (!changed || marked != 1) {
+                if (marked != 1) {
                     connection.rollback();
                     return false;
                 }
+                // If the value has changed in the meantime, the entry is closed anyway, so it
+                // cannot block the older entries of the log.
                 connection.commit();
-                return true;
+                return changed;
             } catch (SQLException e) {
                 connection.rollback();
                 throw e;

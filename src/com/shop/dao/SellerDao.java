@@ -24,6 +24,9 @@ public class SellerDao {
             "UPDATE users SET seller_status = 'PENDING' "
             + "WHERE user_id = ? AND role = 'CUSTOMER' AND seller_status IN ('NONE', 'REJECTED')";
 
+    private static final String SELECT_ROLE =
+            "SELECT role FROM users WHERE user_id = ?";
+
     private static final String SELECT_PRODUCTS_OF_SELLER =
             "SELECT " + ProductDao.PRODUCT_COLUMNS + " FROM products p "
             + "WHERE p.seller_id = ? ORDER BY p.product_id";
@@ -85,6 +88,24 @@ public class SellerDao {
              PreparedStatement statement = connection.prepareStatement(APPLY)) {
             statement.setInt(1, userId);
             return statement.executeUpdate() == 1;
+        }
+    }
+
+    /**
+     * Reads the role of a user from the database. The role of the logged-in user object can
+     * be out of date, because an admin may have changed it after the login.
+     *
+     * @param userId the user's id
+     * @return the role name such as "SELLER", or {@code null} if there is no such user
+     * @throws SQLException if the database cannot be read
+     */
+    public String findRole(int userId) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(SELECT_ROLE)) {
+            statement.setInt(1, userId);
+            try (ResultSet rs = statement.executeQuery()) {
+                return rs.next() ? rs.getString("role") : null;
+            }
         }
     }
 

@@ -36,6 +36,9 @@ public class AdminDao {
             USER_COLUMNS + " WHERE role = 'CUSTOMER' AND seller_status = 'PENDING' "
             + "ORDER BY created_at, user_id";
 
+    private static final String SELECT_ROLE =
+            "SELECT role FROM users WHERE user_id = ?";
+
     private static final String SELECT_USERNAME =
             "SELECT username FROM users WHERE user_id = ?";
 
@@ -107,6 +110,24 @@ public class AdminDao {
      */
     public ArrayList<User> findPendingApplicants() throws SQLException {
         return readUsers(SELECT_PENDING);
+    }
+
+    /**
+     * Reads the role of a user from the database. The role of the logged-in user object can
+     * be out of date.
+     *
+     * @param userId the user's id
+     * @return the role name such as "ADMIN", or {@code null} if there is no such user
+     * @throws SQLException if the database cannot be read
+     */
+    public String findRole(int userId) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(SELECT_ROLE)) {
+            statement.setInt(1, userId);
+            try (ResultSet rs = statement.executeQuery()) {
+                return rs.next() ? rs.getString("role") : null;
+            }
+        }
     }
 
     /**
@@ -211,7 +232,7 @@ public class AdminDao {
      * @param adminId the admin who takes the decision back
      * @param record  the decision to undo
      * @return {@code true} if the decision was undone, {@code false} if the user's state has
-     *         changed in the meantime or the entry was already undone
+     *         changed in the meantime (the entry is then closed) or it was already undone
      * @throws SQLException if the undo cannot be saved
      */
     public boolean undoDecision(int adminId, UndoRecord record) throws SQLException {
@@ -225,20 +246,20 @@ public class AdminDao {
                     statement.setInt(1, record.getTargetId());
                     changed = statement.executeUpdate();
                 }
-                int marked = 0;
-                if (changed == 1) {
-                    try (PreparedStatement statement = connection.prepareStatement(MARK_UNDONE)) {
-                        statement.setInt(1, record.getLogId());
-                        statement.setInt(2, adminId);
-                        marked = statement.executeUpdate();
-                    }
+                int marked;
+                try (PreparedStatement statement = connection.prepareStatement(MARK_UNDONE)) {
+                    statement.setInt(1, record.getLogId());
+                    statement.setInt(2, adminId);
+                    marked = statement.executeUpdate();
                 }
-                if (changed != 1 || marked != 1) {
+                if (marked != 1) {
                     connection.rollback();
                     return false;
                 }
+                // If the user's state has changed, the entry is closed anyway, so it cannot
+                // block the older entries of the log.
                 connection.commit();
-                return true;
+                return changed == 1;
             } catch (SQLException e) {
                 connection.rollback();
                 throw e;

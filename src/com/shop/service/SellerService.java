@@ -111,6 +111,12 @@ public class SellerService {
             throw new ShopException("You can change only your own products.");
         }
         checkAll(product.getName(), product.getPrice(), product.getVatRate(), product.getStock());
+        Optional<Product> saved = productDao.findById(product.getProductId());
+        if (saved.isPresent() && saved.get().getCategory() != product.getCategory()
+                && sellerDao.hasBeenOrdered(product.getProductId())) {
+            throw new ShopException("The category of a product that was already bought "
+                    + "cannot be changed, because it would change the old statistics.");
+        }
         if (!sellerDao.updateProduct(product, seller.getUserId())) {
             throw new ShopException("The product could not be updated.");
         }
@@ -241,11 +247,16 @@ public class SellerService {
      * Throws an exception if the user is not a seller.
      *
      * @param user the user to check
-     * @throws ShopException if the user's role is not SELLER
+     * @throws ShopException if the user's role is not SELLER (also in the database)
+     * @throws SQLException  if the role cannot be read from the database
      */
-    private void requireSeller(User user) throws ShopException {
+    private void requireSeller(User user) throws ShopException, SQLException {
         if (user.getRole() != Role.SELLER) {
             throw new ShopException("Only sellers can do this.");
+        }
+        // The role of the logged-in object can be old (an admin may have undone the approval).
+        if (!Role.SELLER.name().equals(sellerDao.findRole(user.getUserId()))) {
+            throw new ShopException("You are not a seller any more. Please log in again.");
         }
     }
 

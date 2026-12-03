@@ -134,7 +134,7 @@ public class AdminService {
         String text = describe(record);
         if (!adminDao.undoDecision(admin.getUserId(), record)) {
             throw new ShopException("The decision cannot be undone: the user's status has "
-                    + "changed since then.");
+                    + "changed since then. It was removed from the undo list.");
         }
         return text;
     }
@@ -161,9 +161,11 @@ public class AdminService {
      *
      * @param user the user to check
      * @throws ShopException if the user's role is not ADMIN
+     * @throws SQLException  if the role cannot be read from the database
      */
-    private void requireAdmin(User user) throws ShopException {
-        if (user.getRole() != Role.ADMIN) {
+    private void requireAdmin(User user) throws ShopException, SQLException {
+        if (user.getRole() != Role.ADMIN
+                || !Role.ADMIN.name().equals(adminDao.findRole(user.getUserId()))) {
             throw new ShopException("Only admins can do this.");
         }
     }
