@@ -65,14 +65,14 @@ Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 - [x] View own statistics — @zeyeceyildirim-dev
 
 ### 8. Admin
-- [ ] Approve / reject seller applications — @zeyeceyildirim-dev
-- [ ] View all users and all products (read-only) — @zeyeceyildirim-dev
-- [ ] View system-wide statistics — @zeyeceyildirim-dev
+- [x] Approve / reject seller applications — @zeyeceyildirim-dev
+- [x] View all users and all products (read-only) — @zeyeceyildirim-dev
+- [x] View system-wide statistics — @zeyeceyildirim-dev
 
 ### 9. Account settings and undo
-- [ ] Change account settings with confirmation — @zeyeceyildirim-dev
-- [ ] Undo account setting changes — @zeyeceyildirim-dev
-- [ ] Undo admin actions (own approvals/rejections) — @zeyeceyildirim-dev
+- [x] Change account settings with confirmation — @zeyeceyildirim-dev
+- [x] Undo account setting changes — @zeyeceyildirim-dev
+- [x] Undo admin actions (own approvals/rejections) — @zeyeceyildirim-dev
 
 ### 10. Polish
 - [x] ASCII animation at startup and shutdown — @zeyeceyildirim-dev
