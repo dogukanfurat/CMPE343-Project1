@@ -49,6 +49,8 @@ public class MainMenu {
             case "My shopping cart" -> new CartMenu().show(user);
             case "Checkout" -> new CheckoutMenu().show(user);
             case "My purchase history" -> new PurchaseHistoryMenu().show(user);
+            case "My coupons" -> new CouponMenu().show(user);
+            case "Rate a purchased product" -> new RatingMenu().show(user);
             case "Apply to become a seller" -> new SellerMenu().applyForSeller(user);
             case "Add a product" -> new SellerMenu().addProduct(user);
             case "Update my products" -> new SellerMenu().updateProducts(user);
