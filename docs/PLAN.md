@@ -54,9 +54,9 @@ Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 - [x] Purchase history for customers - @spagettisosu
 
 ### 6. Coupons and ratings
-- [ ] Coupon won after each purchase (wheel/game), percentage or fixed amount
-- [ ] Use a coupon at checkout
-- [ ] Rate a product only if bought; update the average rating
+- [ ] Coupon won after each purchase (wheel/game), percentage or fixed amount — @yagmurclkn-hub
+- [ ] Use a coupon at checkout — @yagmurclkn-hub
+- [ ] Rate a product only if bought; update the average rating — @yagmurclkn-hub
 
 ### 7. Seller
 - [ ] Apply to become a seller (status PENDING)
