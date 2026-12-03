@@ -81,4 +81,10 @@ public class MainMenu {
             ConsoleUtil.warning("Your seller application was rejected. You can apply again.");
         }
     }
+
+    /**
+     * Creates the main menu.
+     */
+    public MainMenu() {
+    }
 }

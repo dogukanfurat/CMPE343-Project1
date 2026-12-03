@@ -61,6 +61,9 @@ public class CartService {
         }
         Product product = productDao.findById(productId)
                 .orElseThrow(() -> new ShopException("There is no product with id " + productId + "."));
+        if (product.isOwnedBy(user.getUserId())) {
+            throw new ShopException("You cannot buy your own product.");
+        }
         int inCart = cartDao.getQuantity(user.getUserId(), productId);
         if (inCart + quantity > product.getStock()) {
             throw new ShopException(stockMessage(product, inCart));

@@ -53,4 +53,10 @@ public class AuthService {
         }
         return Optional.empty();
     }
+
+    /**
+     * Creates an authentication service.
+     */
+    public AuthService() {
+    }
 }

@@ -170,4 +170,10 @@ public class AuthMenu {
     private static boolean isCancel(String input) {
         return "0".equals(input);
     }
+
+    /**
+     * Creates the login and registration screen.
+     */
+    public AuthMenu() {
+    }
 }

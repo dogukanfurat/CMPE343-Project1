@@ -17,12 +17,22 @@ public final class Validator {
     private Validator() {
     }
 
-    /** @return true for 3-30 characters made of letters, digits and underscores */
+    /**
+     * Checks a user name.
+     *
+     * @param s the user name to check
+     * @return true for 3-30 characters made of letters, digits and underscores
+     */
     public static boolean isValidUsername(String s) {
         return s != null && USERNAME.matcher(s).matches();
     }
 
-    /** @return true for a person name of 2-50 characters (letters, spaces, hyphens, apostrophes) */
+    /**
+     * Checks a first or last name. Turkish letters are allowed.
+     *
+     * @param s the name to check
+     * @return true for a person name of 2-50 characters (letters, spaces, hyphens, apostrophes)
+     */
     public static boolean isValidName(String s) {
         return s != null && NAME.matcher(s.trim()).matches();
     }
@@ -38,17 +48,31 @@ public final class Validator {
         return s != null && s.length() >= MIN_PASSWORD_LENGTH && s.chars().anyMatch(Character::isLetter);
     }
 
-    /** @return a one-line description of the password rule, for prompts and error messages */
+    /**
+     * Describes the password rule.
+     *
+     * @return a one-line description of the password rule, for prompts and error messages
+     */
     public static String passwordRule() {
         return "at least " + MIN_PASSWORD_LENGTH + " characters, including at least one letter";
     }
 
-    /** @return true for a well-formed e-mail address */
+    /**
+     * Checks an e-mail address.
+     *
+     * @param s the address to check
+     * @return true for a well-formed e-mail address
+     */
     public static boolean isValidEmail(String s) {
         return s != null && EMAIL.matcher(s).matches();
     }
 
-    /** @return true if the text is a non-negative decimal number */
+    /**
+     * Checks a price typed as text. A comma is accepted as the decimal separator.
+     *
+     * @param s the text to check
+     * @return true if the text is a non-negative decimal number
+     */
     public static boolean isValidPrice(String s) {
         try {
             return s != null && new BigDecimal(s.trim().replace(',', '.')).signum() >= 0;
@@ -57,7 +81,11 @@ public final class Validator {
         }
     }
 
-    /** @return the minimum password length, for use in prompts */
+    /**
+     * Returns the minimum password length.
+     *
+     * @return the minimum password length, for use in prompts
+     */
     public static int minPasswordLength() {
         return MIN_PASSWORD_LENGTH;
     }

@@ -32,7 +32,12 @@ public final class InputHelper {
         return SCANNER.nextLine().trim();
     }
 
-    /** Reads a line that must not be empty. */
+    /**
+     * Reads a line that must not be empty.
+     *
+     * @param prompt text shown before the cursor
+     * @return the accepted, non-empty line
+     */
     public static String readNonEmpty(String prompt) {
         return readMatching(prompt, s -> !s.isEmpty(), "Input cannot be empty.");
     }
@@ -100,7 +105,12 @@ public final class InputHelper {
         }
     }
 
-    /** Asks a yes/no question; accepts y/yes/n/no (case-insensitive). */
+    /**
+     * Asks a yes/no question; accepts y/yes/n/no (case-insensitive).
+     *
+     * @param prompt the question, without the "(y/n)" part
+     * @return {@code true} for yes, {@code false} for no
+     */
     public static boolean readYesNo(String prompt) {
         while (true) {
             String line = readLine(prompt + " (y/n): ").toLowerCase();

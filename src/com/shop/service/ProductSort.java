@@ -9,8 +9,8 @@ import java.util.Comparator;
  */
 public enum ProductSort {
 
-    /** Sort by price without VAT. */
-    PRICE("Price", Comparator.comparing(Product::getPrice)),
+    /** Sort by the price with VAT, which is the price the customer sees and pays. */
+    PRICE("Price", Comparator.comparing(Product::getPriceWithVat)),
 
     /** Sort by average rating. */
     RATING("Rating", Comparator.comparing(Product::getAvgRating)),

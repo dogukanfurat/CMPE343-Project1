@@ -97,4 +97,10 @@ public class UserDao {
                 return new Customer(id, username, hash, name, surname, status, createdAt);
         }
     }
+
+    /**
+     * Creates a user data access object.
+     */
+    public UserDao() {
+    }
 }
