@@ -59,20 +59,20 @@ Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 - [ ] Rate a product only if bought; update the average rating — @yagmurclkn-hub
 
 ### 7. Seller
-- [ ] Apply to become a seller (status PENDING)
-- [ ] Add / update / delete own products only
-- [ ] View sales history of own products
-- [ ] View own statistics
+- [ ] Apply to become a seller (status PENDING) — @zeyeceyildirim-dev
+- [ ] Add / update / delete own products only — @zeyeceyildirim-dev
+- [ ] View sales history of own products — @zeyeceyildirim-dev
+- [ ] View own statistics — @zeyeceyildirim-dev
 
 ### 8. Admin
-- [ ] Approve / reject seller applications
-- [ ] View all users and all products (read-only)
-- [ ] View system-wide statistics
+- [ ] Approve / reject seller applications — @zeyeceyildirim-dev
+- [ ] View all users and all products (read-only) — @zeyeceyildirim-dev
+- [ ] View system-wide statistics — @zeyeceyildirim-dev
 
 ### 9. Account settings and undo
-- [ ] Change account settings with confirmation
-- [ ] Undo account setting changes
-- [ ] Undo admin actions (own approvals/rejections)
+- [ ] Change account settings with confirmation — @zeyeceyildirim-dev
+- [ ] Undo account setting changes — @zeyeceyildirim-dev
+- [ ] Undo admin actions (own approvals/rejections) — @zeyeceyildirim-dev
 
 ### 10. Polish
 - [x] ASCII animation at startup and shutdown — @zeyeceyildirim-dev
