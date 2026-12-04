@@ -1,48 +1,36 @@
 package com.shop.ui;
 
 import com.shop.util.ConsoleUtil;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 
 /**
  * Plays the ASCII animations shown when the application starts and when it exits.
  *
- * <p>The startup animation draws a rainbow-colored logo line by line and makes the colors
- * shimmer across it, types out the application title letter by letter, shows a spinner
- * and then fills a progress bar.
+ * <p>The startup animation shows an online shop in ASCII art: the mouse clicks a product,
+ * which jumps into a passing shopping cart. Then it types out the application title letter
+ * by letter, shows a spinner and fills a progress bar.
  * The shutdown animation empties a progress bar and prints a goodbye message.
  * Colors come from {@link ConsoleUtil}, so they are switched off automatically
  * when the {@code NO_COLOR} environment variable is set.</p>
  */
 public final class Animation {
 
-    /** The "SHOP" logo, one array element per line. */
-    private static final String[] LOGO = {
-        " ____   _   _   ___   ____  ",
-        "/ ___| | | | | / _ \\ |  _ \\ ",
-        "\\___ \\ | |_| || | | || |_) |",
-        " ___) ||  _  || |_| ||  __/ ",
-        "|____/ |_| |_| \\___/ |_|    "
-    };
-
-    /** One color per logo line, so the logo looks like a rainbow. */
-    private static final String[] LOGO_COLORS = {
-        ConsoleUtil.BLUE,
-        ConsoleUtil.YELLOW,
-        ConsoleUtil.GREEN,
-        ConsoleUtil.CYAN,
-        ConsoleUtil.RED
-    };
+    /** The frames of the shop scene, a text file next to this class; frames are split by ~~~. */
+    private static final String SCENE_FILE = "startup-animation.txt";
 
     /** The characters of the spinner; they are shown one after another. */
     private static final String[] SPINNER_FRAMES = {"|", "/", "-", "\\"};
 
     private static final String TITLE = "CMPE 343 E-Commerce";
 
-    /** The cursor can only be moved up when colors/ANSI codes are enabled. */
+    /** The cursor can only be moved when colors/ANSI codes are enabled. */
     private static final boolean ANSI_ENABLED = System.getenv("NO_COLOR") == null;
 
-    private static final int LINE_DELAY_MS = 100;
-    private static final int SHIMMER_FRAMES = 10;
-    private static final int SHIMMER_DELAY_MS = 90;
+    private static final int FRAME_DELAY_MS = 170;
+    /** The frame shown alone when ANSI codes are disabled: the product is in the cart. */
+    private static final int STILL_FRAME = 12;
     private static final int TYPING_DELAY_MS = 35;
     private static final int SPINNER_DELAY_MS = 100;
     private static final int SPINNER_ROUNDS = 8;
@@ -57,17 +45,12 @@ public final class Animation {
     }
 
     /**
-     * Clears the screen, draws the rainbow logo and makes its colors shimmer, types the
-     * title, shows a spinner and fills a progress bar.
-     * Call this once, when the application starts.
+     * Clears the screen, plays the shop scene, types the title, shows a spinner and
+     * fills a progress bar. Call this once, when the application starts.
      */
     public static void playStartup() {
         ConsoleUtil.clear();
-        for (int i = 0; i < LOGO.length; i++) {
-            printLogoLine(i, 0);
-            pause(LINE_DELAY_MS);
-        }
-        playShimmer();
+        playScene();
         System.out.println();
         typeText("  " + TITLE);
         System.out.println();
@@ -89,33 +72,39 @@ public final class Animation {
     }
 
     /**
-     * Prints one logo line in a rainbow color. The shift moves the colors down the logo,
-     * so the same line gets a different color in every shimmer frame.
-     *
-     * @param line  index of the logo line to print
-     * @param shift how many colors the rainbow is moved
+     * Draws the frames of the shop scene on top of each other. When colors are disabled,
+     * one frame is printed without color codes instead.
      */
-    private static void printLogoLine(int line, int shift) {
-        String color = LOGO_COLORS[(line + shift) % LOGO_COLORS.length];
-        System.out.println(color + ConsoleUtil.BOLD + LOGO[line] + ConsoleUtil.RESET);
+    private static void playScene() {
+        String[] frames = loadFrames();
+        if (!ANSI_ENABLED) {
+            if (frames.length > STILL_FRAME) {
+                System.out.print(frames[STILL_FRAME].replaceAll("\u001B\\[[0-9;]*m", ""));
+            }
+            return;
+        }
+        for (String frame : frames) {
+            // Move the cursor home and erase, so the frame replaces the previous one.
+            System.out.print("\u001B[H\u001B[J" + frame);
+            System.out.flush();
+            pause(FRAME_DELAY_MS);
+        }
     }
 
     /**
-     * Redraws the finished logo several times, each time with the colors moved by one line,
-     * so the rainbow seems to flow down the logo. Skipped when colors are disabled.
+     * Reads the frames of the shop scene. A missing or unreadable file only means that
+     * there is no scene; it never stops the application.
+     *
+     * @return the frames, empty if they cannot be read
      */
-    private static void playShimmer() {
-        if (!ANSI_ENABLED) {
-            return;
-        }
-        for (int frame = 1; frame <= SHIMMER_FRAMES; frame++) {
-            // Move the cursor up to the first logo line, then draw the logo again.
-            System.out.print("\u001B[" + LOGO.length + "A");
-            for (int i = 0; i < LOGO.length; i++) {
-                printLogoLine(i, frame);
+    private static String[] loadFrames() {
+        try (InputStream in = Animation.class.getResourceAsStream(SCENE_FILE)) {
+            if (in == null) {
+                return new String[0];
             }
-            System.out.flush();
-            pause(SHIMMER_DELAY_MS);
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8).split("~~~\\R");
+        } catch (IOException e) {
+            return new String[0];
         }
     }
 
