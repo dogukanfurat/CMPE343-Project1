@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"com.shop"},{"l":"com.shop.dao"},{"l":"com.shop.model"},{"l":"com.shop.service"},{"l":"com.shop.ui"},{"l":"com.shop.util"}];updateSearchResults();
