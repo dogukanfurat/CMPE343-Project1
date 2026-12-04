@@ -71,7 +71,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#show(com.shop.model.User)" tabindex="0">show(User)</a></li>
-<li><a href="#chooseCoupon(com.shop.model.User)" tabindex="0">chooseCoupon(User)</a></li>
+<li><a href="#chooseCoupon(com.shop.model.User,com.shop.model.PriceSummary)" tabindex="0">chooseCoupon(User, PriceSummary)</a></li>
 </ol>
 </li>
 </ol>
@@ -148,7 +148,8 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="../model/Coupon.html" title="class in com.shop.model">Coupon</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#chooseCoupon(com.shop.model.User)" class="member-name-link">chooseCoupon</a><wbr>(<a href="../model/User.html" title="class in com.shop.model">User</a>&nbsp;user)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#chooseCoupon(com.shop.model.User,com.shop.model.PriceSummary)" class="member-name-link">chooseCoupon</a><wbr>(<a href="../model/User.html" title="class in com.shop.model">User</a>&nbsp;user,
+ <a href="../model/PriceSummary.html" title="class in com.shop.model">PriceSummary</a>&nbsp;cart)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Lets the user pick one of his/her unused coupons for this order.</div>
 </div>
@@ -242,15 +243,17 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="chooseCoupon(com.shop.model.User)">
+<section class="detail" id="chooseCoupon(com.shop.model.User,com.shop.model.PriceSummary)">
 <h3>chooseCoupon</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="../model/Coupon.html" title="class in com.shop.model">Coupon</a></span>&nbsp;<span class="element-name">chooseCoupon</span><wbr><span class="parameters">(<a href="../model/User.html" title="class in com.shop.model">User</a>&nbsp;user)</span>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="../model/Coupon.html" title="class in com.shop.model">Coupon</a></span>&nbsp;<span class="element-name">chooseCoupon</span><wbr><span class="parameters">(<a href="../model/User.html" title="class in com.shop.model">User</a>&nbsp;user,
+ <a href="../model/PriceSummary.html" title="class in com.shop.model">PriceSummary</a>&nbsp;cart)</span>
                      throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.sql/java/sql/SQLException.html" title="class or interface in java.sql" class="external-link">SQLException</a></span></div>
 <div class="block">Lets the user pick one of his/her unused coupons for this order.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>user</code> - the logged-in user</dd>
+<dd><code>cart</code> - the price summary of the cart without a coupon</dd>
 <dt>Returns:</dt>
 <dd>the chosen unused coupon, or <code>null</code> for none</dd>
 <dt>Throws:</dt>

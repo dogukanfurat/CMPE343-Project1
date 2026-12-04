@@ -34,7 +34,7 @@ public class CouponMenu {
             if (coupons.isEmpty()) {
                 ConsoleUtil.info("You have no coupons yet. Complete a purchase to spin the wheel!");
             } else {
-                String[] headers = {"#", "Discount", "Status", "Won with"};
+                String[] headers = {"#", "Discount", "Usable on", "Status", "Won with"};
                 List<String[]> rows = new ArrayList<>();
                 int available = 0;
                 for (int i = 0; i < coupons.size(); i++) {
@@ -45,6 +45,7 @@ public class CouponMenu {
                     rows.add(new String[] {
                         String.valueOf(i + 1),
                         coupon.getDescription(),
+                        coupon.getRequirement(),
                         coupon.isUsed() ? "Used" : "Available",
                         coupon.getEarnedFromOrderId() == null ? "-"
                                 : "Order #" + coupon.getEarnedFromOrderId()

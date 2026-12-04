@@ -81,6 +81,38 @@ public abstract class Coupon {
     public abstract String getDescription();
 
     /**
+     * Returns the smallest goods total (prices with VAT, without shipping) a cart needs
+     * before this coupon can be used. By default there is no minimum.
+     *
+     * @return the minimum in TL, zero if there is none
+     */
+    public BigDecimal getMinimumGoods() {
+        return BigDecimal.ZERO;
+    }
+
+    /**
+     * Tells whether the coupon can be used on a cart.
+     *
+     * @param goods the goods total of the cart, with VAT
+     * @return {@code true} if the cart reaches the minimum of this coupon
+     */
+    public boolean isUsableFor(BigDecimal goods) {
+        return goods.compareTo(getMinimumGoods()) >= 0;
+    }
+
+    /**
+     * Returns the usage rule of the coupon for the user.
+     *
+     * @return for example "carts from 500 TL", or "any cart" if there is no minimum
+     */
+    public String getRequirement() {
+        if (getMinimumGoods().signum() == 0) {
+            return "any cart";
+        }
+        return "carts from " + getMinimumGoods().stripTrailingZeros().toPlainString() + " TL";
+    }
+
+    /**
      * Returns the value stored in the {@code type} column: "PERCENT" or "FIXED".
      *
      * @return the coupon type code

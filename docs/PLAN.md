@@ -90,7 +90,7 @@ Due: **7 December 2026, 10:00** · Live demo: 9 and 16 December 2026 (B212)
 ## Decisions to agree on
 Suggested defaults in brackets; change them if the group prefers.
 - [ ] Shipping fee and free-shipping threshold [50 TL, free above 500 TL]
-- [ ] Coupon mechanism and usage rules [random 5–20% or 25–100 TL, one use]
+- [ ] Coupon mechanism and usage rules [random 5–20% or 25–100 TL, one use; a fixed coupon needs goods of at least 5x its amount]
 - [ ] Rating scale and average [integer 1–5, simple average]
 - [ ] Seller statistics [total sales, revenue, best-selling product]
 - [ ] Admin statistics [user count, total revenue, sales per category]

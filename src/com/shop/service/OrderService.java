@@ -106,6 +106,10 @@ public class OrderService {
         }
 
         PriceSummary price = cartService.calculate(cart, coupon);
+        if (coupon != null
+                && !coupon.isUsableFor(price.getSubtotal().add(price.getVatTotal()))) {
+            throw new ShopException("This coupon works on " + coupon.getRequirement() + ".");
+        }
         if (price.getSubtotal().add(price.getVatTotal()).add(price.getShippingFee())
                 .compareTo(MAX_ORDER_TOTAL) > 0) {
             throw new ShopException("The order total is too high. Please reduce the quantities.");

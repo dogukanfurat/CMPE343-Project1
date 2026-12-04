@@ -60,15 +60,17 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#logId" tabindex="0">logId</a></li>
 <li><a href="#description" tabindex="0">description</a></li>
+<li><a href="#passwordChange" tabindex="0">passwordChange</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(int,java.lang.String)" tabindex="0">PendingUndo(int, String)</a></li>
+<li><a href="#%3Cinit%3E(int,java.lang.String,boolean)" tabindex="0">PendingUndo(int, String, boolean)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#isPasswordChange()" tabindex="0">isPasswordChange()</a></li>
 <li><a href="#getLogId()" tabindex="0">getLogId()</a></li>
 <li><a href="#getDescription()" tabindex="0">getDescription()</a></li>
 </ol>
@@ -112,6 +114,11 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Id of the entry in the undo log.</div>
 </div>
+<div class="col-first even-row-color"><code>private final boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#passwordChange" class="member-name-link">passwordChange</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Whether the action is a password change.</div>
+</div>
 </div>
 </section>
 </li>
@@ -123,8 +130,9 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(int,java.lang.String)" class="member-name-link">PendingUndo</a><wbr>(int&nbsp;logId,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;description)</code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(int,java.lang.String,boolean)" class="member-name-link">PendingUndo</a><wbr>(int&nbsp;logId,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;description,
+ boolean&nbsp;passwordChange)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates a description of an undoable action.</div>
 </div>
@@ -151,6 +159,11 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLogId()" class="member-name-link">getLogId</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the id of the undo log entry.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isPasswordChange()" class="member-name-link">isPasswordChange</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Tells whether the action is a password change, which needs the password to be undone.</div>
 </div>
 </div>
 </div>
@@ -187,6 +200,15 @@ loadScripts(document, 'script');</script>
 </div>
 </section>
 </li>
+<li>
+<section class="detail" id="passwordChange">
+<h3>passwordChange</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">passwordChange</span></div>
+<div class="block">Whether the action is a password change.</div>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -196,16 +218,18 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(int,java.lang.String)">
+<section class="detail" id="&lt;init&gt;(int,java.lang.String,boolean)">
 <h3>PendingUndo</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">PendingUndo</span><wbr><span class="parameters">(int&nbsp;logId,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;description)</span></div>
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;description,
+ boolean&nbsp;passwordChange)</span></div>
 <div class="block">Creates a description of an undoable action.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>logId</code> - id of the undo log entry</dd>
 <dd><code>description</code> - sentence that describes the action</dd>
+<dd><code>passwordChange</code> - whether the action is a password change</dd>
 </dl>
 </div>
 </section>
@@ -218,6 +242,19 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="isPasswordChange()">
+<h3>isPasswordChange</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isPasswordChange</span>()</div>
+<div class="block">Tells whether the action is a password change, which needs the password to be undone.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><code>true</code> for a password change</dd>
+</dl>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="getLogId()">
 <h3>getLogId</h3>

@@ -1,5 +1,6 @@
 package com.shop.ui;
 
+import java.math.BigDecimal;
 import com.shop.model.CartItem;
 import com.shop.model.Coupon;
 import com.shop.model.Order;
@@ -44,7 +45,7 @@ public class CheckoutMenu {
                 return null;
             }
             ShopFormat.printCart(items);
-            Coupon coupon = chooseCoupon(user);
+            Coupon coupon = chooseCoupon(user, cartService.calculate(items, null));
             PriceSummary summary = cartService.calculate(items, coupon);
             ShopFormat.printSummary(summary);
             System.out.println();
@@ -72,10 +73,11 @@ public class CheckoutMenu {
      * Lets the user pick one of his/her unused coupons for this order.
      *
      * @param user the logged-in user
+     * @param cart the price summary of the cart without a coupon
      * @return the chosen unused coupon, or {@code null} for none
      * @throws SQLException if the coupons cannot be read
      */
-    private Coupon chooseCoupon(User user) throws SQLException {
+    private Coupon chooseCoupon(User user, PriceSummary cart) throws SQLException {
         ArrayList<Coupon> coupons = couponService.getUsableCoupons(user);
         if (coupons.isEmpty()) {
             return null;
@@ -83,11 +85,24 @@ public class CheckoutMenu {
         System.out.println();
         ConsoleUtil.info("You have " + coupons.size() + " coupon(s):");
         for (int i = 0; i < coupons.size(); i++) {
-            System.out.println("  " + (i + 1) + ") " + coupons.get(i).getDescription());
+            Coupon coupon = coupons.get(i);
+            System.out.println("  " + (i + 1) + ") " + coupon.getDescription() + " ("
+                    + coupon.getRequirement() + ")");
         }
         System.out.println("  0) Do not use a coupon");
-        int choice = InputHelper.readInt("Coupon: ", 0, coupons.size());
-        return choice == 0 ? null : coupons.get(choice - 1);
+        BigDecimal goods = cart.getSubtotal().add(cart.getVatTotal());
+        while (true) {
+            int choice = InputHelper.readInt("Coupon: ", 0, coupons.size());
+            if (choice == 0) {
+                return null;
+            }
+            Coupon coupon = coupons.get(choice - 1);
+            if (coupon.isUsableFor(goods)) {
+                return coupon;
+            }
+            ConsoleUtil.error("This coupon works on " + coupon.getRequirement()
+                    + ". Your goods cost " + ShopFormat.money(goods) + ". Choose another or 0.");
+        }
     }
 
     /**

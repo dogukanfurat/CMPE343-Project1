@@ -107,7 +107,7 @@ public class AdminService {
         if (record == null) {
             return null;
         }
-        return new PendingUndo(record.getLogId(), describe(record));
+        return new PendingUndo(record.getLogId(), describe(record), false);
     }
 
     /**

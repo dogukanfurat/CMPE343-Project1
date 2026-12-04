@@ -148,8 +148,14 @@ public class AccountMenu {
             } else {
                 System.out.println("Last change: " + last.getDescription());
                 if (InputHelper.readYesNo("Undo this change?")) {
-                    accountService.undoLastChange(user, last.getLogId());
-                    ConsoleUtil.success("The change was undone.");
+                    String password = last.isPasswordChange()
+                            ? InputHelper.readPassword("Current password (Enter to cancel): ") : null;
+                    if (password != null && password.isEmpty()) {
+                        ConsoleUtil.info("Nothing was changed.");
+                    } else {
+                        accountService.undoLastChange(user, last.getLogId(), password);
+                        ConsoleUtil.success("The change was undone.");
+                    }
                 } else {
                     ConsoleUtil.info("Nothing was changed.");
                 }

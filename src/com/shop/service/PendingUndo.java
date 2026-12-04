@@ -10,15 +10,29 @@ public final class PendingUndo {
     /** Sentence that describes the action. */
     private final String description;
 
+    /** Whether the action is a password change. */
+    private final boolean passwordChange;
+
     /**
      * Creates a description of an undoable action.
      *
      * @param logId       id of the undo log entry
-     * @param description sentence that describes the action
+     * @param description    sentence that describes the action
+     * @param passwordChange whether the action is a password change
      */
-    public PendingUndo(int logId, String description) {
+    public PendingUndo(int logId, String description, boolean passwordChange) {
         this.logId = logId;
         this.description = description;
+        this.passwordChange = passwordChange;
+    }
+
+    /**
+     * Tells whether the action is a password change, which needs the password to be undone.
+     *
+     * @return {@code true} for a password change
+     */
+    public boolean isPasswordChange() {
+        return passwordChange;
     }
 
     /**

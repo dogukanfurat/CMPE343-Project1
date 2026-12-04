@@ -75,6 +75,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#create(java.lang.String,int,int,java.math.BigDecimal,boolean,java.lang.Integer)" tabindex="0">create(String, int, int, BigDecimal, boolean, Integer)</a></li>
 <li><a href="#calculateDiscount(java.math.BigDecimal)" tabindex="0">calculateDiscount(BigDecimal)</a></li>
 <li><a href="#getDescription()" tabindex="0">getDescription()</a></li>
+<li><a href="#getMinimumGoods()" tabindex="0">getMinimumGoods()</a></li>
+<li><a href="#isUsableFor(java.math.BigDecimal)" tabindex="0">isUsableFor(BigDecimal)</a></li>
+<li><a href="#getRequirement()" tabindex="0">getRequirement()</a></li>
 <li><a href="#getTypeCode()" tabindex="0">getTypeCode()</a></li>
 <li><a href="#markUsed()" tabindex="0">markUsed()</a></li>
 <li><a href="#getCouponId()" tabindex="0">getCouponId()</a></li>
@@ -204,6 +207,17 @@ used once. There are two kinds, <a href="PercentageCoupon.html" title="class in 
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the order that won this coupon.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMinimumGoods()" class="member-name-link">getMinimumGoods</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the smallest goods total (prices with VAT, without shipping) a cart needs
+before this coupon can be used.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRequirement()" class="member-name-link">getRequirement</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the usage rule of the coupon for the user.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getTypeCode()" class="member-name-link">getTypeCode</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
@@ -220,18 +234,23 @@ used once. There are two kinds, <a href="PercentageCoupon.html" title="class in 
 <div class="block">Returns the percentage or the amount of the discount.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isUsed()" class="member-name-link">isUsed</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isUsableFor(java.math.BigDecimal)" class="member-name-link">isUsableFor</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;goods)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Tells whether the coupon can be used on a cart.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isUsed()" class="member-name-link">isUsed</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Tells whether the coupon has already been used.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#markUsed()" class="member-name-link">markUsed</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#markUsed()" class="member-name-link">markUsed</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Marks the coupon as used, so it cannot be used again.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a short description such as "Coupon #4: 10% off".</div>
 </div>
 </div>
@@ -383,6 +402,48 @@ never larger than the amount itself.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the description of the discount</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getMinimumGoods()">
+<h3>getMinimumGoods</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name">getMinimumGoods</span>()</div>
+<div class="block">Returns the smallest goods total (prices with VAT, without shipping) a cart needs
+before this coupon can be used. By default there is no minimum.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the minimum in TL, zero if there is none</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isUsableFor(java.math.BigDecimal)">
+<h3>isUsableFor</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isUsableFor</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;goods)</span></div>
+<div class="block">Tells whether the coupon can be used on a cart.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>goods</code> - the goods total of the cart, with VAT</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if the cart reaches the minimum of this coupon</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getRequirement()">
+<h3>getRequirement</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getRequirement</span>()</div>
+<div class="block">Returns the usage rule of the coupon for the user.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>for example "carts from 500 TL", or "any cart" if there is no minimum</dd>
 </dl>
 </div>
 </section>

@@ -98,7 +98,8 @@ public class AccountService {
         if (record == null) {
             return null;
         }
-        return new PendingUndo(record.getLogId(), describe(record));
+        return new PendingUndo(record.getLogId(), describe(record),
+                UndoRecord.PASSWORD_CHANGE.equals(record.getActionType()));
     }
 
     /**
@@ -106,14 +107,20 @@ public class AccountService {
      *
      * @param user the logged-in user
      * @param logId the change the user confirmed, from {@link #findLastChange}
+     * @param currentPassword the password typed to confirm; only needed to undo a password change
      * @return a short sentence that tells what was undone
      * @throws ShopException if there is nothing to undo or the change cannot be undone
      * @throws SQLException  if the undo cannot be saved
      */
-    public String undoLastChange(User user, int logId) throws ShopException, SQLException {
+    public String undoLastChange(User user, int logId, String currentPassword) throws ShopException, SQLException {
         UndoRecord record = accountDao.findLastUndoable(user.getUserId());
         if (record == null || record.getLogId() != logId) {
             throw new ShopException("Your list of changes changed in the meantime. Nothing was undone.");
+        }
+        if (UndoRecord.PASSWORD_CHANGE.equals(record.getActionType())
+                && (currentPassword == null
+                || !PasswordUtil.verify(currentPassword, user.getPasswordHash()))) {
+            throw new ShopException("Wrong password. The password change was not undone.");
         }
         String text = describe(record);
         if (!accountDao.undo(user.getUserId(), record)) {

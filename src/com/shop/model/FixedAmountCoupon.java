@@ -10,6 +10,9 @@ import java.math.BigDecimal;
  */
 public class FixedAmountCoupon extends Coupon {
 
+    /** A cart must cost this many times the coupon amount, so the discount is at most 20%. */
+    private static final BigDecimal MINIMUM_FACTOR = BigDecimal.valueOf(5);
+
     /**
      * Creates a fixed-amount coupon.
      *
@@ -47,6 +50,16 @@ public class FixedAmountCoupon extends Coupon {
     @Override
     public String getDescription() {
         return getValue().stripTrailingZeros().toPlainString() + " TL off";
+    }
+
+    /**
+     * Returns five times the coupon amount: a 100 TL coupon needs goods of at least 500 TL.
+     *
+     * @return the minimum goods total in TL
+     */
+    @Override
+    public BigDecimal getMinimumGoods() {
+        return getValue().multiply(MINIMUM_FACTOR);
     }
 
     /**

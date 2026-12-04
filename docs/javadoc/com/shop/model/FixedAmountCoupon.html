@@ -53,8 +53,14 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#MINIMUM_FACTOR" tabindex="0">MINIMUM_FACTOR</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(int,int,java.math.BigDecimal,boolean,java.lang.Integer)" tabindex="0">FixedAmountCoupon(int, int, BigDecimal, boolean, Integer)</a></li>
@@ -64,6 +70,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#calculateDiscount(java.math.BigDecimal)" tabindex="0">calculateDiscount(BigDecimal)</a></li>
 <li><a href="#getDescription()" tabindex="0">getDescription()</a></li>
+<li><a href="#getMinimumGoods()" tabindex="0">getMinimumGoods()</a></li>
 <li><a href="#getTypeCode()" tabindex="0">getTypeCode()</a></li>
 </ol>
 </li>
@@ -95,6 +102,23 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></code></div>
+<div class="col-second even-row-color"><code><a href="#MINIMUM_FACTOR" class="member-name-link">MINIMUM_FACTOR</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">A cart must cost this many times the coupon amount, so the discount is at most 20%.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -136,9 +160,14 @@ to.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a text such as "50 TL off".</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTypeCode()" class="member-name-link">getTypeCode</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMinimumGoods()" class="member-name-link">getMinimumGoods</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns five times the coupon amount: a 100 TL coupon needs goods of at least 500 TL.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTypeCode()" class="member-name-link">getTypeCode</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns "FIXED".</div>
 </div>
 </div>
@@ -146,7 +175,7 @@ to.</div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-com.shop.model.Coupon">Methods inherited from class&nbsp;<a href="Coupon.html#method-summary" title="class in com.shop.model">Coupon</a></h3>
-<code><a href="Coupon.html#create(java.lang.String,int,int,java.math.BigDecimal,boolean,java.lang.Integer)" title="create(String, int, int, BigDecimal, boolean, Integer)">create</a>, <a href="Coupon.html#getCouponId()" title="getCouponId()">getCouponId</a>, <a href="Coupon.html#getEarnedFromOrderId()" title="getEarnedFromOrderId()">getEarnedFromOrderId</a>, <a href="Coupon.html#getUserId()" title="getUserId()">getUserId</a>, <a href="Coupon.html#getValue()" title="getValue()">getValue</a>, <a href="Coupon.html#isUsed()" title="isUsed()">isUsed</a>, <a href="Coupon.html#markUsed()" title="markUsed()">markUsed</a>, <a href="Coupon.html#toString()" title="toString()">toString</a></code></div>
+<code><a href="Coupon.html#create(java.lang.String,int,int,java.math.BigDecimal,boolean,java.lang.Integer)" title="create(String, int, int, BigDecimal, boolean, Integer)">create</a>, <a href="Coupon.html#getCouponId()" title="getCouponId()">getCouponId</a>, <a href="Coupon.html#getEarnedFromOrderId()" title="getEarnedFromOrderId()">getEarnedFromOrderId</a>, <a href="Coupon.html#getRequirement()" title="getRequirement()">getRequirement</a>, <a href="Coupon.html#getUserId()" title="getUserId()">getUserId</a>, <a href="Coupon.html#getValue()" title="getValue()">getValue</a>, <a href="Coupon.html#isUsableFor(java.math.BigDecimal)" title="isUsableFor(BigDecimal)">isUsableFor</a>, <a href="Coupon.html#isUsed()" title="isUsed()">isUsed</a>, <a href="Coupon.html#markUsed()" title="markUsed()">markUsed</a>, <a href="Coupon.html#toString()" title="toString()">toString</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -156,6 +185,23 @@ to.</div>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="MINIMUM_FACTOR">
+<h3>MINIMUM_FACTOR</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name">MINIMUM_FACTOR</span></div>
+<div class="block">A cart must cost this many times the coupon amount, so the discount is at most 20%.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -219,6 +265,21 @@ to. Example: a 50 TL coupon on a 30 TL amount gives 30 TL.</div>
 <dd><code><a href="Coupon.html#getDescription()">getDescription</a></code>&nbsp;in class&nbsp;<code><a href="Coupon.html" title="class in com.shop.model">Coupon</a></code></dd>
 <dt>Returns:</dt>
 <dd>the description of the discount</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getMinimumGoods()">
+<h3>getMinimumGoods</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name">getMinimumGoods</span>()</div>
+<div class="block">Returns five times the coupon amount: a 100 TL coupon needs goods of at least 500 TL.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="Coupon.html#getMinimumGoods()">getMinimumGoods</a></code>&nbsp;in class&nbsp;<code><a href="Coupon.html" title="class in com.shop.model">Coupon</a></code></dd>
+<dt>Returns:</dt>
+<dd>the minimum goods total in TL</dd>
 </dl>
 </div>
 </section>

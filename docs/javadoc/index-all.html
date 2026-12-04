@@ -491,7 +491,7 @@ change quantities or remove items.</div>
 <dd>
 <div class="block">Lets the seller pick the condition (new or second-hand) from a numbered list.</div>
 </dd>
-<dt><a href="com/shop/ui/CheckoutMenu.html#chooseCoupon(com.shop.model.User)" class="member-name-link">chooseCoupon(User)</a> - Method in class com.shop.ui.<a href="com/shop/ui/CheckoutMenu.html" title="class in com.shop.ui">CheckoutMenu</a></dt>
+<dt><a href="com/shop/ui/CheckoutMenu.html#chooseCoupon(com.shop.model.User,com.shop.model.PriceSummary)" class="member-name-link">chooseCoupon(User, PriceSummary)</a> - Method in class com.shop.ui.<a href="com/shop/ui/CheckoutMenu.html" title="class in com.shop.ui">CheckoutMenu</a></dt>
 <dd>
 <div class="block">Lets the user pick one of his/her unused coupons for this order.</div>
 </dd>
@@ -1109,6 +1109,15 @@ every category.</div>
 <dd>
 <div class="block">Returns the menu entries this user may choose from, in display order.</div>
 </dd>
+<dt><a href="com/shop/model/Coupon.html#getMinimumGoods()" class="member-name-link">getMinimumGoods()</a> - Method in class com.shop.model.<a href="com/shop/model/Coupon.html" title="class in com.shop.model">Coupon</a></dt>
+<dd>
+<div class="block">Returns the smallest goods total (prices with VAT, without shipping) a cart needs
+before this coupon can be used.</div>
+</dd>
+<dt><a href="com/shop/model/FixedAmountCoupon.html#getMinimumGoods()" class="member-name-link">getMinimumGoods()</a> - Method in class com.shop.model.<a href="com/shop/model/FixedAmountCoupon.html" title="class in com.shop.model">FixedAmountCoupon</a></dt>
+<dd>
+<div class="block">Returns five times the coupon amount: a 100 TL coupon needs goods of at least 500 TL.</div>
+</dd>
 <dt><a href="com/shop/model/Product.html#getName()" class="member-name-link">getName()</a> - Method in class com.shop.model.<a href="com/shop/model/Product.html" title="class in com.shop.model">Product</a></dt>
 <dd>
 <div class="block">Returns the product name.</div>
@@ -1240,6 +1249,10 @@ every category.</div>
 <dt><a href="com/shop/model/Product.html#getRatingCount()" class="member-name-link">getRatingCount()</a> - Method in class com.shop.model.<a href="com/shop/model/Product.html" title="class in com.shop.model">Product</a></dt>
 <dd>
 <div class="block">Returns the number of ratings.</div>
+</dd>
+<dt><a href="com/shop/model/Coupon.html#getRequirement()" class="member-name-link">getRequirement()</a> - Method in class com.shop.model.<a href="com/shop/model/Coupon.html" title="class in com.shop.model">Coupon</a></dt>
+<dd>
+<div class="block">Returns the usage rule of the coupon for the user.</div>
 </dd>
 <dt><a href="com/shop/model/SellerStats.html#getRevenueWithoutVat()" class="member-name-link">getRevenueWithoutVat()</a> - Method in class com.shop.model.<a href="com/shop/model/SellerStats.html" title="class in com.shop.model">SellerStats</a></dt>
 <dd>
@@ -1567,9 +1580,17 @@ every category.</div>
 <dd>
 <div class="block">Tells whether the product belongs to the user, i.e.</div>
 </dd>
+<dt><a href="com/shop/service/PendingUndo.html#isPasswordChange()" class="member-name-link">isPasswordChange()</a> - Method in class com.shop.service.<a href="com/shop/service/PendingUndo.html" title="class in com.shop.service">PendingUndo</a></dt>
+<dd>
+<div class="block">Tells whether the action is a password change, which needs the password to be undone.</div>
+</dd>
 <dt><a href="com/shop/model/PriceSummary.html#isShippingFree()" class="member-name-link">isShippingFree()</a> - Method in class com.shop.model.<a href="com/shop/model/PriceSummary.html" title="class in com.shop.model">PriceSummary</a></dt>
 <dd>
 <div class="block">Tells whether shipping is free.</div>
+</dd>
+<dt><a href="com/shop/model/Coupon.html#isUsableFor(java.math.BigDecimal)" class="member-name-link">isUsableFor(BigDecimal)</a> - Method in class com.shop.model.<a href="com/shop/model/Coupon.html" title="class in com.shop.model">Coupon</a></dt>
+<dd>
+<div class="block">Tells whether the coupon can be used on a cart.</div>
 </dd>
 <dt><a href="com/shop/model/Coupon.html#isUsed()" class="member-name-link">isUsed()</a> - Method in class com.shop.model.<a href="com/shop/model/Coupon.html" title="class in com.shop.model">Coupon</a></dt>
 <dd>
@@ -1785,6 +1806,10 @@ or the login gets locked.</div>
 <dd>
 <div class="block">The lowest allowed score.</div>
 </dd>
+<dt><a href="com/shop/model/FixedAmountCoupon.html#MINIMUM_FACTOR" class="member-name-link">MINIMUM_FACTOR</a> - Static variable in class com.shop.model.<a href="com/shop/model/FixedAmountCoupon.html" title="class in com.shop.model">FixedAmountCoupon</a></dt>
+<dd>
+<div class="block">A cart must cost this many times the coupon amount, so the discount is at most 20%.</div>
+</dd>
 <dt><a href="com/shop/util/Validator.html#minPasswordLength()" class="member-name-link">minPasswordLength()</a> - Static method in class com.shop.util.<a href="com/shop/util/Validator.html" title="class in com.shop.util">Validator</a></dt>
 <dd>
 <div class="block">Returns the minimum password length.</div>
@@ -1918,6 +1943,10 @@ or the login gets locked.</div>
 <dd>
 <div class="block">Action type for a changed password.</div>
 </dd>
+<dt><a href="com/shop/service/PendingUndo.html#passwordChange" class="member-name-link">passwordChange</a> - Variable in class com.shop.service.<a href="com/shop/service/PendingUndo.html" title="class in com.shop.service">PendingUndo</a></dt>
+<dd>
+<div class="block">Whether the action is a password change.</div>
+</dd>
 <dt><a href="com/shop/model/User.html#passwordHash" class="member-name-link">passwordHash</a> - Variable in class com.shop.model.<a href="com/shop/model/User.html" title="class in com.shop.model">User</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/shop/util/Validator.html#passwordRule()" class="member-name-link">passwordRule()</a> - Static method in class com.shop.util.<a href="com/shop/util/Validator.html" title="class in com.shop.util">Validator</a></dt>
@@ -1956,7 +1985,7 @@ or the login gets locked.</div>
 <dd>
 <div class="block">An action that can be undone: what the user is asked to confirm.</div>
 </dd>
-<dt><a href="com/shop/service/PendingUndo.html#%3Cinit%3E(int,java.lang.String)" class="member-name-link">PendingUndo(int, String)</a> - Constructor for class com.shop.service.<a href="com/shop/service/PendingUndo.html" title="class in com.shop.service">PendingUndo</a></dt>
+<dt><a href="com/shop/service/PendingUndo.html#%3Cinit%3E(int,java.lang.String,boolean)" class="member-name-link">PendingUndo(int, String, boolean)</a> - Constructor for class com.shop.service.<a href="com/shop/service/PendingUndo.html" title="class in com.shop.service">PendingUndo</a></dt>
 <dd>
 <div class="block">Creates a description of an undoable action.</div>
 </dd>
@@ -2891,7 +2920,7 @@ log entry is marked as undone.</div>
 <dd>
 <div class="block">Shows the latest change and takes it back after a confirmation.</div>
 </dd>
-<dt><a href="com/shop/service/AccountService.html#undoLastChange(com.shop.model.User,int)" class="member-name-link">undoLastChange(User, int)</a> - Method in class com.shop.service.<a href="com/shop/service/AccountService.html" title="class in com.shop.service">AccountService</a></dt>
+<dt><a href="com/shop/service/AccountService.html#undoLastChange(com.shop.model.User,int,java.lang.String)" class="member-name-link">undoLastChange(User, int, String)</a> - Method in class com.shop.service.<a href="com/shop/service/AccountService.html" title="class in com.shop.service">AccountService</a></dt>
 <dd>
 <div class="block">Takes the latest account change back and updates the logged-in user.</div>
 </dd>
