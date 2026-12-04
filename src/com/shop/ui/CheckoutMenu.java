@@ -3,6 +3,7 @@ package com.shop.ui;
 import com.shop.model.CartItem;
 import com.shop.model.Coupon;
 import com.shop.model.Order;
+import com.shop.model.PriceSummary;
 import com.shop.model.User;
 import com.shop.service.CartService;
 import com.shop.service.CouponService;
@@ -44,7 +45,8 @@ public class CheckoutMenu {
             }
             ShopFormat.printCart(items);
             Coupon coupon = chooseCoupon(user);
-            ShopFormat.printSummary(cartService.calculate(items, coupon));
+            PriceSummary summary = cartService.calculate(items, coupon);
+            ShopFormat.printSummary(summary);
             System.out.println();
             ConsoleUtil.info("Payment method: Cash on Delivery");
             if (!InputHelper.readYesNo("Place the order?")) {
@@ -52,7 +54,7 @@ public class CheckoutMenu {
                 ConsoleUtil.pause();
                 return null;
             }
-            order = orderService.checkout(user, coupon);
+            order = orderService.checkout(user, coupon, summary.getTotal());
             ConsoleUtil.success("Order #" + order.getOrderId() + " placed. Please pay "
                     + ShopFormat.money(order.getTotal()) + " on delivery.");
             new WheelOfFortune().play(user, order);

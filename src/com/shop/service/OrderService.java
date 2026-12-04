@@ -9,6 +9,7 @@ import com.shop.model.OrderItem;
 import com.shop.model.PriceSummary;
 import com.shop.model.User;
 import com.shop.util.DatabaseConnection;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -17,6 +18,9 @@ import java.util.ArrayList;
  * Checkout (Cash on Delivery) and purchase history.
  */
 public class OrderService {
+
+    /** Largest amount the orders table can store. */
+    private static final BigDecimal MAX_ORDER_TOTAL = new BigDecimal("99999999.99");
 
     /** Access to the cart table. */
     private final CartDao cartDao = new CartDao();
@@ -34,16 +38,22 @@ public class OrderService {
      * If any step fails, nothing is changed.</p>
      *
      * @param user   the logged-in user
-     * @param coupon an unused coupon of the user, or {@code null} for none
+     * @param coupon     an unused coupon of the user, or {@code null} for none
+     * @param shownTotal the total the user agreed to pay
      * @return the saved order with its items
-     * @throws ShopException if the cart is empty, stock is too low or the coupon cannot be used
+     * @throws ShopException if the cart is empty, stock is too low, the coupon cannot be used,
+     *                       or the total is too high or not the agreed one
      * @throws SQLException  if the database fails; the transaction is rolled back
      */
-    public Order checkout(User user, Coupon coupon) throws ShopException, SQLException {
+    public Order checkout(User user, Coupon coupon, BigDecimal shownTotal)
+            throws ShopException, SQLException {
         try (Connection connection = DatabaseConnection.getConnection()) {
             connection.setAutoCommit(false);
             try {
                 Order order = placeOrder(connection, user, coupon);
+                if (order.getTotal().compareTo(shownTotal) != 0) {
+                    throw new ShopException("Your cart or a price changed. Please check out again.");
+                }
                 connection.commit();
                 return order;
             } catch (ShopException | SQLException | RuntimeException e) {
@@ -96,6 +106,10 @@ public class OrderService {
         }
 
         PriceSummary price = cartService.calculate(cart, coupon);
+        if (price.getSubtotal().add(price.getVatTotal()).add(price.getShippingFee())
+                .compareTo(MAX_ORDER_TOTAL) > 0) {
+            throw new ShopException("The order total is too high. Please reduce the quantities.");
+        }
         Order draft = new Order(0, userId, price.getSubtotal(), price.getVatTotal(),
                 price.getShippingFee(), price.getDiscount(), price.getTotal(), couponId, null);
         int orderId = orderDao.insertOrder(connection, draft);

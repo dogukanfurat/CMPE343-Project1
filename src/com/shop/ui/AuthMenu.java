@@ -55,8 +55,11 @@ public class AuthMenu {
     }
 
     /**
-     * Asks for credentials; entering 0 at any step goes back. After
-     * {@value #MAX_FAILED_LOGINS} wrong passwords in a row, login is locked for a short time.
+     * Asks for the user name and password until they match, the user cancels
+     * or the login gets locked.
+     *
+     * @return the logged-in user, or {@code null} if nobody logged in
+     * @throws SQLException if the database cannot be read
      */
     private User login() throws SQLException {
         long waitMillis = lockedUntil - System.currentTimeMillis();
@@ -100,8 +103,9 @@ public class AuthMenu {
     }
 
     /**
-     * Collects and validates the registration data, then creates the account.
-     * Entering 0 at any step cancels; nothing is saved until every step is done.
+     * Asks for the details of a new customer account and saves it.
+     *
+     * @throws SQLException if the database cannot be used
      */
     private void register() throws SQLException {
         ConsoleUtil.clear();
@@ -152,7 +156,15 @@ public class AuthMenu {
         ConsoleUtil.pause();
     }
 
-    /** Reads a value until it is valid; returns null if the user entered 0 (cancel). */
+    /**
+     * Asks until the input satisfies a rule or the user types 0.
+     *
+     * @param prompt       text shown before the cursor
+     * @param rule         returns true for acceptable input
+     * @param errorMessage shown when the rule fails
+     * @param secret       {@code true} to hide the typed characters
+     * @return the accepted input, or {@code null} if the user cancelled
+     */
     private String readValid(String prompt, Predicate<String> rule, String errorMessage,
                              boolean secret) {
         while (true) {
@@ -167,6 +179,12 @@ public class AuthMenu {
         }
     }
 
+    /**
+     * Tells whether the user asked to go back.
+     *
+     * @param input the typed text
+     * @return {@code true} if the text is 0
+     */
     private static boolean isCancel(String input) {
         return "0".equals(input);
     }

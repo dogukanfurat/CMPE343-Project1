@@ -31,9 +31,14 @@ public class ProductDao {
             "SELECT " + PRODUCT_COLUMNS + " FROM products p WHERE p.category = ? "
             + "ORDER BY p.product_id";
 
-    /** Products whose name matches a LIKE pattern. */
+    /**
+     * Name search. Two collations are tried, so that both "MIRROR" finds "Mirror"
+     * and the Turkish pairs I/ı and İ/i match each other.
+     */
     private static final String SELECT_BY_NAME =
-            "SELECT " + PRODUCT_COLUMNS + " FROM products p WHERE p.name LIKE ? "
+            "SELECT " + PRODUCT_COLUMNS + " FROM products p "
+            + "WHERE p.name COLLATE utf8mb4_0900_ai_ci LIKE ? "
+            + "OR p.name COLLATE utf8mb4_turkish_ci LIKE ? "
             + "ORDER BY p.product_id";
 
     /** One product by id. */
@@ -81,6 +86,7 @@ public class ProductDao {
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(SELECT_BY_NAME)) {
             statement.setString(1, "%" + escaped + "%");
+            statement.setString(2, "%" + escaped + "%");
             return readList(statement);
         }
     }

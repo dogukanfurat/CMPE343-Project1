@@ -78,7 +78,13 @@ public class UserDao {
         }
     }
 
-    /** Builds the right subclass of {@link User} for the role stored in the row. */
+    /**
+     * Builds the user object that matches the role in the current row.
+     *
+     * @param rs a result set positioned on a row
+     * @return the user in that row
+     * @throws SQLException if a column cannot be read
+     */
     private User mapRow(ResultSet rs) throws SQLException {
         int id = rs.getInt("user_id");
         String username = rs.getString("username");

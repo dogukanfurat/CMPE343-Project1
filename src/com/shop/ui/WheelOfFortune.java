@@ -49,6 +49,7 @@ public class WheelOfFortune {
                     + "! Use it at your next checkout.");
         } catch (ShopException | SQLException e) {
             ConsoleUtil.error(e.getMessage());
+            ConsoleUtil.info("If you did not get a coupon, you can spin later from \"My coupons\".");
         }
     }
 

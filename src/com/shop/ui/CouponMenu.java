@@ -1,9 +1,11 @@
 package com.shop.ui;
 
 import com.shop.model.Coupon;
+import com.shop.model.Order;
 import com.shop.model.User;
 import com.shop.service.CouponService;
 import com.shop.util.ConsoleUtil;
+import com.shop.util.InputHelper;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,7 +57,29 @@ public class CouponMenu {
         } catch (SQLException e) {
             ConsoleUtil.error(e.getMessage());
         }
+        offerWaitingSpin(user);
         ConsoleUtil.pause();
+    }
+
+    /**
+     * Offers the spin of the oldest order that has not won its coupon yet.
+     *
+     * @param user the logged-in user
+     */
+    private void offerWaitingSpin(User user) {
+        try {
+            ArrayList<Order> waiting = couponService.getOrdersAwaitingSpin(user);
+            if (waiting.isEmpty()) {
+                return;
+            }
+            Order order = waiting.get(0);
+            ConsoleUtil.warning("You have " + waiting.size() + " unused spin(s) from earlier orders.");
+            if (InputHelper.readYesNo("Spin the wheel for order #" + order.getOrderId() + " now?")) {
+                new WheelOfFortune().play(user, order);
+            }
+        } catch (SQLException e) {
+            ConsoleUtil.error(e.getMessage());
+        }
     }
 
     /**

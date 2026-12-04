@@ -55,7 +55,10 @@ public class AccountMenu {
      * @param user the logged-in user
      */
     private void changeName(User user) {
-        String name = InputHelper.readNonEmpty("New name: ");
+        String name = InputHelper.readLine("New name (Enter to cancel): ");
+        if (name.isEmpty()) {
+            return;
+        }
         if (!Validator.isValidName(name.trim())) {
             ConsoleUtil.error("The name may only contain letters, spaces, apostrophes and hyphens.");
             ConsoleUtil.pause();
@@ -81,7 +84,10 @@ public class AccountMenu {
      * @param user the logged-in user
      */
     private void changeSurname(User user) {
-        String surname = InputHelper.readNonEmpty("New last name: ");
+        String surname = InputHelper.readLine("New last name (Enter to cancel): ");
+        if (surname.isEmpty()) {
+            return;
+        }
         if (!Validator.isValidName(surname.trim())) {
             ConsoleUtil.error("The last name may only contain letters, spaces, apostrophes and hyphens.");
             ConsoleUtil.pause();
@@ -107,7 +113,10 @@ public class AccountMenu {
      * @param user the logged-in user
      */
     private void changePassword(User user) {
-        String current = InputHelper.readPassword("Current password: ");
+        String current = InputHelper.readPassword("Current password (Enter to cancel): ");
+        if (current.isEmpty()) {
+            return;
+        }
         System.out.println(Validator.passwordRule());
         String newPassword = InputHelper.readPassword("New password: ");
         String again = InputHelper.readPassword("New password again: ");

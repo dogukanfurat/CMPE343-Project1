@@ -70,7 +70,11 @@ public class MainMenu {
         }
     }
 
-    /** Tells a customer what happened to their seller application, if there is one. */
+    /**
+     * Tells a customer that a seller application is waiting or was rejected.
+     *
+     * @param user the logged-in user
+     */
     private void showSellerApplicationStatus(User user) {
         if (user.getRole() != Role.CUSTOMER) {
             return;

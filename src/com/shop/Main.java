@@ -17,6 +17,9 @@ import java.util.NoSuchElementException;
  */
 public final class Main {
 
+    /**
+     * Not used: this class only has static methods.
+     */
     private Main() {
     }
 

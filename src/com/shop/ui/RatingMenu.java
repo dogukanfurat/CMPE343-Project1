@@ -53,8 +53,11 @@ public class RatingMenu {
                 ConsoleUtil.error("Product " + id + " is not in the list above.");
             } else {
                 int score = InputHelper.readInt("Your score for \"" + product.getName() + "\" ("
-                        + Rating.MIN_SCORE + "-" + Rating.MAX_SCORE + "): ",
-                        Rating.MIN_SCORE, Rating.MAX_SCORE);
+                        + Rating.MIN_SCORE + "-" + Rating.MAX_SCORE + ", 0 to cancel): ",
+                        0, Rating.MAX_SCORE);
+                if (score == 0) {
+                    return;
+                }
                 ratingService.rate(user, id, score);
                 ConsoleUtil.success("Thank you! You rated \"" + product.getName() + "\" "
                         + score + "/" + Rating.MAX_SCORE + ".");

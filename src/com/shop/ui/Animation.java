@@ -50,6 +50,9 @@ public final class Animation {
     /** Number of characters inside the progress bar; kept short so the line fits narrow terminals. */
     private static final int BAR_WIDTH = 20;
 
+    /**
+     * Not used: this class only has static methods.
+     */
     private Animation() {
     }
 

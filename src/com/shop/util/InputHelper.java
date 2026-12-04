@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 import java.util.function.Predicate;
+import java.util.regex.Pattern;
 
 /**
  * Reads user input from the console. Every method keeps asking until the
@@ -17,6 +18,13 @@ public final class InputHelper {
 
     private static final Scanner SCANNER = new Scanner(System.in, StandardCharsets.UTF_8);
 
+    /**
+     * A plain decimal number. Scientific notation is rejected on purpose: a huge
+     * exponent would make later calculations fail.
+     */
+    private static final Pattern PLAIN_DECIMAL = Pattern.compile("-?\\d{1,15}(\\.\\d{1,10})?");
+
+    /** Not used: this class only has static methods. */
     private InputHelper() {
     }
 
@@ -84,24 +92,54 @@ public final class InputHelper {
     }
 
     /**
-     * Reads a decimal number that is not below a minimum. A comma is accepted as the decimal separator.
+     * Reads a plain decimal number that is not below a minimum, or nothing.
+     * A comma is accepted as the decimal separator.
      *
      * @param prompt text shown before the cursor
      * @param min    smallest accepted value
-     * @return the accepted number
+     * @return the accepted number, or {@code null} if the user pressed Enter to cancel
      */
-    public static BigDecimal readDecimal(String prompt, BigDecimal min) {
+    public static BigDecimal readOptionalDecimal(String prompt, BigDecimal min) {
         while (true) {
             String line = readLine(prompt).replace(',', '.');
-            try {
+            if (line.isEmpty()) {
+                return null;
+            }
+            if (PLAIN_DECIMAL.matcher(line).matches()) {
                 BigDecimal value = new BigDecimal(line);
                 if (value.compareTo(min) >= 0) {
+                    return value;
+                }
+            }
+            ConsoleUtil.error("Please enter a plain number that is at least " + min
+                    + " (for example 149.90), or press Enter to cancel.");
+        }
+    }
+
+    /**
+     * Reads an integer within a range, or nothing.
+     *
+     * @param prompt text shown before the cursor
+     * @param min    smallest accepted value
+     * @param max    largest accepted value
+     * @return the accepted number, or {@code null} if the user pressed Enter to cancel
+     */
+    public static Integer readOptionalInt(String prompt, int min, int max) {
+        while (true) {
+            String line = readLine(prompt);
+            if (line.isEmpty()) {
+                return null;
+            }
+            try {
+                int value = Integer.parseInt(line);
+                if (value >= min && value <= max) {
                     return value;
                 }
             } catch (NumberFormatException ignored) {
                 // falls through to the error message
             }
-            ConsoleUtil.error("Please enter a number that is at least " + min + ".");
+            ConsoleUtil.error("Please enter a whole number between " + min + " and " + max
+                    + ", or press Enter to cancel.");
         }
     }
 

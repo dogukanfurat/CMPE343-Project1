@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 /**
  * The screens of the seller features: applying to become a seller, adding, updating and
@@ -66,13 +67,23 @@ public class SellerMenu {
         if (category == null) {
             return;
         }
-        BigDecimal price = askPrice("Price without VAT (TL): ");
+        BigDecimal price = askPrice("Price without VAT in TL (Enter to cancel): ");
+        if (price == null) {
+            return;
+        }
         ItemCondition condition = chooseCondition();
         if (condition == null) {
             return;
         }
-        BigDecimal vatRate = askVatRate("VAT rate in percent (for example 20): ");
-        int stock = InputHelper.readInt("Units in stock: ", 0, SellerService.MAX_STOCK);
+        BigDecimal vatRate = askVatRate("VAT rate in percent, for example 20 (Enter to cancel): ");
+        if (vatRate == null) {
+            return;
+        }
+        Integer stock = InputHelper.readOptionalInt("Units in stock (Enter to cancel): ",
+                0, SellerService.MAX_STOCK);
+        if (stock == null) {
+            return;
+        }
 
         System.out.println();
         System.out.println("  Name:       " + name);
@@ -222,9 +233,10 @@ public class SellerMenu {
      * Every change is saved at once.
      *
      * @param user    the logged-in seller
-     * @param product the product to change
+     * @param selected the product chosen from the list
      */
-    private void editProduct(User user, Product product) {
+    private void editProduct(User user, Product selected) {
+        Product product = selected;
         while (true) {
             ConsoleUtil.clear();
             ConsoleUtil.header("Update: " + product.getName());
@@ -239,33 +251,21 @@ public class SellerMenu {
             if (choice == 0) {
                 return;
             }
-            if (choice == 1) {
-                String name = askName("New name (0 to cancel): ");
-                if (name.equals("0")) {
-                    continue;
-                }
-                product.setName(name);
-            } else if (choice == 2) {
-                Category category = chooseCategory();
-                if (category == null) {
-                    continue;
-                }
-                product.setCategory(category);
-            } else if (choice == 3) {
-                product.setPrice(askPrice("New price without VAT (TL): "));
-            } else if (choice == 4) {
-                ItemCondition condition = chooseCondition();
-                if (condition == null) {
-                    continue;
-                }
-                product.setCondition(condition);
-            } else if (choice == 5) {
-                product.setVatRate(askVatRate("New VAT rate in percent: "));
-            } else {
-                product.setStock(InputHelper.readInt("New stock: ", 0, SellerService.MAX_STOCK));
+            Consumer<Product> change = askChange(choice);
+            if (change == null) {
+                continue;
             }
             try {
-                sellerService.updateProduct(user, product);
+                // Read the product again, so a sale made while the seller was typing
+                // is not overwritten with the old stock.
+                Product latest = findInList(sellerService.listOwnProducts(user),
+                        product.getProductId());
+                if (latest == null) {
+                    throw new ShopException("This product no longer exists.");
+                }
+                change.accept(latest);
+                sellerService.updateProduct(user, latest);
+                product = latest;
                 ConsoleUtil.success("Saved.");
             } catch (ShopException | SQLException e) {
                 ConsoleUtil.error(e.getMessage());
@@ -274,6 +274,38 @@ public class SellerMenu {
             }
             ConsoleUtil.pause();
         }
+    }
+
+    /**
+     * Asks for the new value of one product field.
+     *
+     * @param choice the number of the field in the update menu, from 1 to 6
+     * @return the change to apply to the product, or {@code null} if the seller cancelled
+     */
+    private Consumer<Product> askChange(int choice) {
+        if (choice == 1) {
+            String name = askName("New name (0 to cancel): ");
+            return name.equals("0") ? null : p -> p.setName(name);
+        }
+        if (choice == 2) {
+            Category category = chooseCategory();
+            return category == null ? null : p -> p.setCategory(category);
+        }
+        if (choice == 3) {
+            BigDecimal price = askPrice("New price without VAT in TL (Enter to cancel): ");
+            return price == null ? null : p -> p.setPrice(price);
+        }
+        if (choice == 4) {
+            ItemCondition condition = chooseCondition();
+            return condition == null ? null : p -> p.setCondition(condition);
+        }
+        if (choice == 5) {
+            BigDecimal vatRate = askVatRate("New VAT rate in percent (Enter to cancel): ");
+            return vatRate == null ? null : p -> p.setVatRate(vatRate);
+        }
+        Integer stock = InputHelper.readOptionalInt("New stock (Enter to cancel): ",
+                0, SellerService.MAX_STOCK);
+        return stock == null ? null : p -> p.setStock(stock);
     }
 
     /**
@@ -341,14 +373,17 @@ public class SellerMenu {
     }
 
     /**
-     * Asks for a price until it is valid.
+     * Asks for a price until it is valid or the seller cancels.
      *
      * @param prompt the question to print
-     * @return the price without VAT
+     * @return the price without VAT, or {@code null} if the seller cancelled
      */
     private BigDecimal askPrice(String prompt) {
         while (true) {
-            BigDecimal price = InputHelper.readDecimal(prompt, BigDecimal.ZERO);
+            BigDecimal price = InputHelper.readOptionalDecimal(prompt, BigDecimal.ZERO);
+            if (price == null) {
+                return null;
+            }
             String problem = SellerService.priceProblem(price);
             if (problem == null) {
                 return price;
@@ -358,14 +393,17 @@ public class SellerMenu {
     }
 
     /**
-     * Asks for a VAT rate in percent until it is valid.
+     * Asks for a VAT rate in percent until it is valid or the seller cancels.
      *
      * @param prompt the question to print
-     * @return the VAT rate
+     * @return the VAT rate, or {@code null} if the seller cancelled
      */
     private BigDecimal askVatRate(String prompt) {
         while (true) {
-            BigDecimal vatRate = InputHelper.readDecimal(prompt, BigDecimal.ZERO);
+            BigDecimal vatRate = InputHelper.readOptionalDecimal(prompt, BigDecimal.ZERO);
+            if (vatRate == null) {
+                return null;
+            }
             String problem = SellerService.vatRateProblem(vatRate);
             if (problem == null) {
                 return vatRate;

@@ -22,6 +22,9 @@ public final class PasswordUtil {
     private static final int KEY_BITS = 256;
     private static final SecureRandom RANDOM = new SecureRandom();
 
+    /**
+     * Not used: this class only has static methods.
+     */
     private PasswordUtil() {
     }
 
@@ -66,6 +69,14 @@ public final class PasswordUtil {
         }
     }
 
+    /**
+     * Computes the PBKDF2 hash of a password.
+     *
+     * @param password   the password
+     * @param salt       the random salt
+     * @param iterations the number of rounds
+     * @return the derived key
+     */
     private static byte[] derive(String password, byte[] salt, int iterations) {
         PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, iterations, KEY_BITS);
         try {

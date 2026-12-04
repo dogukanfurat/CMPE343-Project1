@@ -51,9 +51,11 @@ public class ProductMenu {
                         }
                     }
                     default -> {
-                        String text = InputHelper.readNonEmpty("Product name contains: ");
-                        browse(user, productService.searchByName(text),
-                                "Search results for \"" + text.trim() + "\"");
+                        String text = InputHelper.readLine("Product name contains (Enter to cancel): ");
+                        if (!text.isEmpty()) {
+                            browse(user, productService.searchByName(text),
+                                    "Search results for \"" + text + "\"");
+                        }
                     }
                 }
             } catch (SQLException e) {
@@ -107,7 +109,7 @@ public class ProductMenu {
                 return;
             }
             if (choice == 1) {
-                sortedBy = sort(products);
+                sortedBy = sort(products, sortedBy);
             } else {
                 addToCart(user, products);
             }
@@ -118,18 +120,29 @@ public class ProductMenu {
      * Asks for a sort field and direction, then sorts the list.
      *
      * @param products the list to sort in place
-     * @return a description of the new order, for example "Price (descending)"
+     * @param current  the description of the present order
+     * @return a description of the order after this step, for example "Price (descending)"
      */
-    private String sort(ArrayList<Product> products) {
+    private String sort(ArrayList<Product> products, String current) {
         ProductSort[] fields = ProductSort.values();
         System.out.println();
         for (int i = 0; i < fields.length; i++) {
             System.out.println("  " + (i + 1) + ") " + fields[i].getDisplayName());
         }
-        ProductSort field = fields[InputHelper.readInt("Sort by: ", 1, fields.length) - 1];
+        System.out.println("  0) Cancel");
+        int choice = InputHelper.readInt("Sort by: ", 0, fields.length);
+        if (choice == 0) {
+            return current;
+        }
+        ProductSort field = fields[choice - 1];
         System.out.println("  1) Ascending");
         System.out.println("  2) Descending");
-        boolean ascending = InputHelper.readInt("Order: ", 1, 2) == 1;
+        System.out.println("  0) Cancel");
+        int direction = InputHelper.readInt("Order: ", 0, 2);
+        if (direction == 0) {
+            return current;
+        }
+        boolean ascending = direction == 1;
         productService.sort(products, field, ascending);
         return field.getDisplayName() + (ascending ? " (ascending)" : " (descending)");
     }
@@ -156,8 +169,11 @@ public class ProductMenu {
         } else if (product.getStock() == 0) {
             ConsoleUtil.error("\"" + product.getName() + "\" is out of stock.");
         } else {
-            int quantity = InputHelper.readInt("Quantity (1-" + product.getStock() + "): ",
-                    1, product.getStock());
+            int quantity = InputHelper.readInt("Quantity (1-" + product.getStock() + ", 0 to cancel): ",
+                    0, product.getStock());
+            if (quantity == 0) {
+                return;
+            }
             try {
                 cartService.addToCart(user, id, quantity);
                 ConsoleUtil.success(quantity + " x " + product.getName() + " added to your cart.");

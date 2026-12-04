@@ -14,6 +14,9 @@ public final class Validator {
     private static final Pattern EMAIL = Pattern.compile("^[\\w.+\\-]+@[\\w\\-]+(\\.[\\w\\-]+)+$");
     private static final int MIN_PASSWORD_LENGTH = 6;
 
+    /**
+     * Not used: this class only has static methods.
+     */
     private Validator() {
     }
 

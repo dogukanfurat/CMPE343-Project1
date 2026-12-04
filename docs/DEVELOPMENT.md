@@ -53,7 +53,7 @@ db.password=1234
 Existing helpers:
 - `DatabaseConnection.getConnection()`: a JDBC connection, close it with try-with-resources
 - `PasswordUtil.hash(...)` / `verify(...)`: password hashing and checking
-- `InputHelper`: `readInt`, `readDecimal`, `readNonEmpty`, `readMatching`, `readYesNo`, `readPassword`; they re-ask on invalid input
+- `InputHelper`: `readInt`, `readOptionalInt`, `readOptionalDecimal` (Enter cancels), `readNonEmpty`, `readMatching`, `readYesNo`, `readPassword`; they re-ask on invalid input
 - `Validator`: rules for usernames, names, passwords, e-mails, prices
 - `ConsoleUtil`: colors, `success/error/warning/info`, `header`, `printTable`
 

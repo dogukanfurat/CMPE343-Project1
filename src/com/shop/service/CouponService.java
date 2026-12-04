@@ -1,6 +1,7 @@
 package com.shop.service;
 
 import com.shop.dao.CouponDao;
+import com.shop.dao.OrderDao;
 import com.shop.model.Coupon;
 import com.shop.model.Order;
 import com.shop.model.User;
@@ -30,6 +31,8 @@ public class CouponService {
     /** Random numbers for the wheel (the same class as in the course's dice examples). */
     private static final SecureRandom RANDOM = new SecureRandom();
 
+    /** Access to the orders, to find spins that were not used yet. */
+    private final OrderDao orderDao = new OrderDao();
     /** Access to the coupons table. */
     private final CouponDao couponDao = new CouponDao();
 
@@ -83,6 +86,24 @@ public class CouponService {
         int couponId = couponDao.insert(prize);
         return Coupon.create(prize.getTypeCode(), couponId, user.getUserId(), prize.getValue(),
                 false, order.getOrderId());
+    }
+
+    /**
+     * Returns the orders of the user that have not been used for a spin yet, oldest first.
+     * This happens if the application was closed or the database failed before the spin.
+     *
+     * @param user the logged-in user
+     * @return the orders still waiting for their coupon
+     * @throws SQLException if the database cannot be read
+     */
+    public ArrayList<Order> getOrdersAwaitingSpin(User user) throws SQLException {
+        ArrayList<Order> waiting = new ArrayList<>();
+        for (Order order : orderDao.findByUser(user.getUserId())) {
+            if (!couponDao.existsForOrder(order.getOrderId())) {
+                waiting.add(0, order);
+            }
+        }
+        return waiting;
     }
 
     /**

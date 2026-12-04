@@ -62,7 +62,11 @@ public class CartMenu {
                     if (stock == 0) {
                         throw new ShopException("This product is out of stock. Please remove it.");
                     }
-                    int quantity = InputHelper.readInt("New quantity (1-" + stock + "): ", 1, stock);
+                    int quantity = InputHelper.readInt("New quantity (1-" + stock + ", 0 to cancel): ",
+                            0, stock);
+                    if (quantity == 0) {
+                        continue;
+                    }
                     cartService.changeQuantity(user, productId, quantity);
                     ConsoleUtil.success("Quantity updated.");
                 } else {

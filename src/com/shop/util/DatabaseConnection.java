@@ -28,6 +28,9 @@ public final class DatabaseConnection {
 
     private static final Properties SETTINGS = loadSettings();
 
+    /**
+     * Not used: this class only has static methods.
+     */
     private DatabaseConnection() {
     }
 
@@ -62,6 +65,11 @@ public final class DatabaseConnection {
         }
     }
 
+    /**
+     * Reads the optional local configuration file.
+     *
+     * @return the settings of the file, empty if there is none
+     */
     private static Properties loadSettings() {
         Properties props = new Properties();
         if (Files.isReadable(CONFIG_FILE)) {
@@ -74,7 +82,12 @@ public final class DatabaseConnection {
         return props;
     }
 
-    /** Extracts "host:port" from a JDBC URL such as jdbc:mysql://localhost:3306/db?x=y. */
+    /**
+     * Extracts "host:port" from a JDBC URL such as jdbc:mysql://localhost:3306/db?x=y.
+     *
+     * @param url the JDBC URL
+     * @return the host and port, or the whole text if it is not a URL
+     */
     private static String serverOf(String url) {
         int start = url.indexOf("//");
         if (start < 0) {
@@ -91,6 +104,12 @@ public final class DatabaseConnection {
         return rest.substring(0, end);
     }
 
+    /**
+     * Turns a connection error into a message that explains the likely cause.
+     *
+     * @param e the error from the driver
+     * @return the message for the user
+     */
     private static String describe(SQLException e) {
         int code = e.getErrorCode();
         if (code == 1045) {

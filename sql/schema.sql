@@ -7,14 +7,15 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE users (
     user_id       INT AUTO_INCREMENT PRIMARY KEY,
-    username      VARCHAR(50)  NOT NULL UNIQUE,
+    -- Not Turkish collation: "ADMIN" and "admin" must be the same user name.
+    username      VARCHAR(50) COLLATE utf8mb4_0900_ai_ci NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
     name          VARCHAR(100) NOT NULL,
     surname       VARCHAR(100) NOT NULL,
     role          ENUM('CUSTOMER', 'SELLER', 'ADMIN') NOT NULL DEFAULT 'CUSTOMER',
     seller_status ENUM('NONE', 'PENDING', 'APPROVED', 'REJECTED') NOT NULL DEFAULT 'NONE',
     created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
 
 CREATE TABLE products (
     product_id     INT AUTO_INCREMENT PRIMARY KEY,
@@ -28,7 +29,7 @@ CREATE TABLE products (
     rating_count   INT NOT NULL DEFAULT 0,
     seller_id      INT NOT NULL,
     FOREIGN KEY (seller_id) REFERENCES users(user_id)
-);
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
 
 CREATE TABLE cart_items (
     user_id    INT NOT NULL,
@@ -37,7 +38,7 @@ CREATE TABLE cart_items (
     PRIMARY KEY (user_id, product_id),
     FOREIGN KEY (user_id)    REFERENCES users(user_id)       ON DELETE CASCADE,
     FOREIGN KEY (product_id) REFERENCES products(product_id) ON DELETE CASCADE
-);
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
 
 CREATE TABLE coupons (
     coupon_id            INT AUTO_INCREMENT PRIMARY KEY,
@@ -45,9 +46,9 @@ CREATE TABLE coupons (
     type                 ENUM('PERCENT', 'FIXED') NOT NULL,
     value                DECIMAL(10,2) NOT NULL CHECK (value > 0),
     used                 BOOLEAN NOT NULL DEFAULT FALSE,
-    earned_from_order_id INT NULL,
+    earned_from_order_id INT NULL UNIQUE,
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
-);
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
 
 CREATE TABLE orders (
     order_id     INT AUTO_INCREMENT PRIMARY KEY,
@@ -61,7 +62,7 @@ CREATE TABLE orders (
     created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id)   REFERENCES users(user_id),
     FOREIGN KEY (coupon_id) REFERENCES coupons(coupon_id)
-);
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
 
 ALTER TABLE coupons
     ADD FOREIGN KEY (earned_from_order_id) REFERENCES orders(order_id);
@@ -75,7 +76,7 @@ CREATE TABLE order_items (
     PRIMARY KEY (order_id, product_id),
     FOREIGN KEY (order_id)   REFERENCES orders(order_id)     ON DELETE CASCADE,
     FOREIGN KEY (product_id) REFERENCES products(product_id)
-);
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
 
 CREATE TABLE ratings (
     user_id    INT NOT NULL,
@@ -85,7 +86,7 @@ CREATE TABLE ratings (
     PRIMARY KEY (user_id, product_id),
     FOREIGN KEY (user_id)    REFERENCES users(user_id)       ON DELETE CASCADE,
     FOREIGN KEY (product_id) REFERENCES products(product_id) ON DELETE CASCADE
-);
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
 
 CREATE TABLE undo_log (
     log_id      INT AUTO_INCREMENT PRIMARY KEY,
@@ -97,4 +98,4 @@ CREATE TABLE undo_log (
     undone      BOOLEAN NOT NULL DEFAULT FALSE,
     created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
-);
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;

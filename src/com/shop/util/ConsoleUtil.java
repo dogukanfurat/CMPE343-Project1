@@ -25,6 +25,9 @@ public final class ConsoleUtil {
     /** Cyan text, used for information. */
     public static final String CYAN = code("\u001B[36m");
 
+    /**
+     * Not used: this class only has static methods.
+     */
     private ConsoleUtil() {
     }
 
