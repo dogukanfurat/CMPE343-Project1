@@ -2,7 +2,7 @@
 -- Running this file drops and recreates every table.
 
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS undo_log, ratings, order_items, orders, coupons, cart_items, products, users;
+DROP TABLE IF EXISTS login_attempts, undo_log, ratings, order_items, orders, coupons, cart_items, products, users;
 SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE users (
@@ -70,6 +70,7 @@ ALTER TABLE coupons
 CREATE TABLE order_items (
     order_id   INT NOT NULL,
     product_id INT NOT NULL,
+    product_name VARCHAR(150) NOT NULL, -- name at the time of the purchase
     quantity   INT NOT NULL CHECK (quantity > 0),
     unit_price DECIMAL(10,2) NOT NULL,
     vat_rate   DECIMAL(4,2)  NOT NULL,
@@ -98,4 +99,11 @@ CREATE TABLE undo_log (
     undone      BOOLEAN NOT NULL DEFAULT FALSE,
     created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
+
+-- Failed logins per user name, so the lock cannot be avoided by restarting.
+CREATE TABLE login_attempts (
+    username     VARCHAR(50) COLLATE utf8mb4_0900_ai_ci PRIMARY KEY,
+    failures     INT NOT NULL DEFAULT 0,
+    locked_until TIMESTAMP NULL DEFAULT NULL
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;

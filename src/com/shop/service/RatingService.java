@@ -1,5 +1,6 @@
 package com.shop.service;
 
+import java.sql.SQLIntegrityConstraintViolationException;
 import com.shop.dao.RatingDao;
 import com.shop.model.Product;
 import com.shop.model.Rating;
@@ -57,7 +58,12 @@ public class RatingService {
         if (ratingDao.hasRated(userId, productId)) {
             throw new ShopException("You have already rated this product.");
         }
-        ratingDao.addRating(userId, productId, score);
+        try {
+            ratingDao.addRating(userId, productId, score);
+        } catch (SQLIntegrityConstraintViolationException e) {
+            // Another session of the same user saved a rating just now.
+            throw new ShopException("You have already rated this product.");
+        }
     }
 
     /**

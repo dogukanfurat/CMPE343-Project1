@@ -14,14 +14,7 @@ import java.util.function.Predicate;
  */
 public class AuthMenu {
 
-    /** Wrong passwords allowed in a row before login is locked for a short time. */
-    private static final int MAX_FAILED_LOGINS = 3;
-    /** How long login stays locked after too many wrong attempts. */
-    private static final long LOCK_MILLIS = 15_000;
-
     private final AuthService authService = new AuthService();
-    private int failedLogins;
-    private long lockedUntil;
 
     /**
      * Shows the login/register screen until the user logs in or chooses to exit.
@@ -62,14 +55,6 @@ public class AuthMenu {
      * @throws SQLException if the database cannot be read
      */
     private User login() throws SQLException {
-        long waitMillis = lockedUntil - System.currentTimeMillis();
-        if (waitMillis > 0) {
-            ConsoleUtil.clear();
-            ConsoleUtil.error("Too many failed attempts. Try again in "
-                    + (waitMillis + 999) / 1000 + " seconds.");
-            ConsoleUtil.pause();
-            return null;
-        }
         ConsoleUtil.clear();
         ConsoleUtil.header("Login");
         ConsoleUtil.info("Enter 0 at any step to go back.");
@@ -78,25 +63,28 @@ public class AuthMenu {
             if (isCancel(username)) {
                 return null;
             }
+            int locked = authService.secondsLocked(username);
+            if (locked > 0) {
+                ConsoleUtil.error("Too many failed attempts for this user name. Try again in "
+                        + locked + " seconds.");
+                ConsoleUtil.pause();
+                return null;
+            }
             String password = InputHelper.readPassword("Password: ");
             if (isCancel(password)) {
                 return null;
             }
             Optional<User> user = authService.login(username, password);
             if (user.isPresent()) {
-                failedLogins = 0;
                 return user.get();
             }
-            failedLogins++;
-            if (failedLogins >= MAX_FAILED_LOGINS) {
-                failedLogins = 0;
-                lockedUntil = System.currentTimeMillis() + LOCK_MILLIS;
+            int left = authService.recordFailure(username);
+            if (left == 0) {
                 ConsoleUtil.error("Too many failed attempts. Login is locked for "
-                        + LOCK_MILLIS / 1000 + " seconds.");
+                        + AuthService.LOCK_SECONDS + " seconds.");
                 ConsoleUtil.pause();
                 return null;
             }
-            int left = MAX_FAILED_LOGINS - failedLogins;
             ConsoleUtil.error("Wrong user name or password. Try again (" + left
                     + (left == 1 ? " attempt left)." : " attempts left)."));
         }

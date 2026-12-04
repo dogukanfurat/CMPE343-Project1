@@ -87,32 +87,33 @@ public class AccountService {
     }
 
     /**
-     * Describes the change that an undo would take back.
+     * Describes the account change that an undo would take back now.
      *
      * @param user the logged-in user
-     * @return a short sentence, or {@code null} if there is nothing to undo
+     * @return the change with its sentence, or {@code null} if there is nothing to undo
      * @throws SQLException if the database cannot be read
      */
-    public String describeLastChange(User user) throws SQLException {
+    public PendingUndo findLastChange(User user) throws SQLException {
         UndoRecord record = accountDao.findLastUndoable(user.getUserId());
         if (record == null) {
             return null;
         }
-        return describe(record);
+        return new PendingUndo(record.getLogId(), describe(record));
     }
 
     /**
      * Takes the latest account change back and updates the logged-in user.
      *
      * @param user the logged-in user
+     * @param logId the change the user confirmed, from {@link #findLastChange}
      * @return a short sentence that tells what was undone
      * @throws ShopException if there is nothing to undo or the change cannot be undone
      * @throws SQLException  if the undo cannot be saved
      */
-    public String undoLastChange(User user) throws ShopException, SQLException {
+    public String undoLastChange(User user, int logId) throws ShopException, SQLException {
         UndoRecord record = accountDao.findLastUndoable(user.getUserId());
-        if (record == null) {
-            throw new ShopException("There is nothing to undo.");
+        if (record == null || record.getLogId() != logId) {
+            throw new ShopException("Your list of changes changed in the meantime. Nothing was undone.");
         }
         String text = describe(record);
         if (!accountDao.undo(user.getUserId(), record)) {

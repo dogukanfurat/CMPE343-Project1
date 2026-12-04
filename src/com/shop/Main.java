@@ -32,7 +32,8 @@ public final class Main {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         Animation.playStartup();
 
-        try (Connection ignored = DatabaseConnection.getConnection()) {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            DatabaseConnection.checkSchema(connection);
             ConsoleUtil.success("Database connection OK.");
         } catch (SQLException e) {
             ConsoleUtil.error(e.getMessage());

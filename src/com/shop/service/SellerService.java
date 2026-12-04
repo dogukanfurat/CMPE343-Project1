@@ -189,7 +189,27 @@ public class SellerService {
         if (name.trim().length() > MAX_NAME_LENGTH) {
             return "The product name can have at most " + MAX_NAME_LENGTH + " characters.";
         }
+        if (name.codePoints().anyMatch(SellerService::isHiddenCharacter)) {
+            return "The product name cannot contain tabs, control or invisible characters.";
+        }
+        if (name.codePoints().noneMatch(Character::isLetterOrDigit)) {
+            return "The product name needs at least one letter or digit.";
+        }
         return null;
+    }
+
+    /**
+     * Tells whether a character could damage the screen or hide in a name.
+     *
+     * @param codePoint the character
+     * @return {@code true} for control, formatting, separator-line and undefined characters
+     */
+    private static boolean isHiddenCharacter(int codePoint) {
+        int type = Character.getType(codePoint);
+        return type == Character.CONTROL || type == Character.FORMAT
+                || type == Character.PRIVATE_USE || type == Character.SURROGATE
+                || type == Character.UNASSIGNED || type == Character.LINE_SEPARATOR
+                || type == Character.PARAGRAPH_SEPARATOR;
     }
 
     /**

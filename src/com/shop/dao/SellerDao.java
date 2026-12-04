@@ -46,7 +46,7 @@ public class SellerDao {
             "DELETE FROM products WHERE product_id = ? AND seller_id = ?";
 
     private static final String SELECT_SALES =
-            "SELECT o.order_id, o.created_at, u.username, p.name, oi.quantity, "
+            "SELECT o.order_id, o.created_at, u.username, oi.product_name, oi.quantity, "
             + "oi.unit_price, oi.vat_rate "
             + "FROM order_items oi "
             + "JOIN orders o ON o.order_id = oi.order_id "
@@ -236,7 +236,7 @@ public class SellerDao {
                             rs.getInt("order_id"),
                             rs.getString("created_at"),
                             rs.getString("username"),
-                            rs.getString("name"),
+                            rs.getString("product_name"),
                             rs.getInt("quantity"),
                             rs.getBigDecimal("unit_price"),
                             rs.getBigDecimal("vat_rate")));

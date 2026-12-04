@@ -26,8 +26,8 @@ public class OrderDao {
 
     /** Inserts one order item. */
     private static final String INSERT_ITEM =
-            "INSERT INTO order_items (order_id, product_id, quantity, unit_price, vat_rate) "
-            + "VALUES (?, ?, ?, ?, ?)";
+            "INSERT INTO order_items (order_id, product_id, quantity, unit_price, vat_rate, product_name) "
+            + "VALUES (?, ?, ?, ?, ?, ?)";
 
     /** Decreases stock only if enough is left, so stock can never go negative. */
     private static final String DECREASE_STOCK =
@@ -49,10 +49,9 @@ public class OrderDao {
 
     /** All order items of a user, with product names. */
     private static final String SELECT_ITEMS_OF_USER =
-            "SELECT oi.order_id, oi.product_id, p.name, oi.quantity, oi.unit_price, oi.vat_rate "
+            "SELECT oi.order_id, oi.product_id, oi.product_name, oi.quantity, oi.unit_price, oi.vat_rate "
             + "FROM order_items oi "
             + "JOIN orders o ON o.order_id = oi.order_id "
-            + "JOIN products p ON p.product_id = oi.product_id "
             + "WHERE o.user_id = ? ORDER BY oi.order_id, oi.product_id";
 
     /**
@@ -102,6 +101,7 @@ public class OrderDao {
             statement.setInt(3, item.getQuantity());
             statement.setBigDecimal(4, item.getUnitPrice());
             statement.setBigDecimal(5, item.getVatRate());
+            statement.setString(6, item.getProductName());
             statement.executeUpdate();
         }
     }
@@ -190,7 +190,7 @@ public class OrderDao {
                     while (rs.next()) {
                         Order order = orders.get(rs.getInt("order_id"));
                         if (order != null) {
-                            order.addItem(new OrderItem(rs.getInt("product_id"), rs.getString("name"),
+                            order.addItem(new OrderItem(rs.getInt("product_id"), rs.getString("product_name"),
                                     rs.getInt("quantity"), rs.getBigDecimal("unit_price"),
                                     rs.getBigDecimal("vat_rate")));
                         }

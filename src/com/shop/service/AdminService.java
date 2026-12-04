@@ -94,42 +94,51 @@ public class AdminService {
     }
 
     /**
-     * Describes the decision that an undo would take back.
+     * Describes the decision that an undo would take back now.
      *
      * @param admin the logged-in admin
-     * @return a short sentence, or {@code null} if the admin has nothing to undo
+     * @return the decision with its sentence, or {@code null} if nothing can be undone
      * @throws ShopException if the user is not an admin
      * @throws SQLException  if the database cannot be read
      */
-    public String describeLastDecision(User admin) throws ShopException, SQLException {
+    public PendingUndo findLastDecision(User admin) throws ShopException, SQLException {
         requireAdmin(admin);
         UndoRecord record = adminDao.findLastUndoable(admin.getUserId());
         if (record == null) {
             return null;
         }
-        return describe(record);
+        return new PendingUndo(record.getLogId(), describe(record));
+    }
+
+    /**
+     * Tells whether some approvals are skipped by undo, because the seller already has products.
+     *
+     * @param admin the logged-in admin
+     * @return {@code true} if there is such an approval
+     * @throws ShopException if the user is not an admin
+     * @throws SQLException  if the database cannot be read
+     */
+    public boolean hasBlockedApprovals(User admin) throws ShopException, SQLException {
+        requireAdmin(admin);
+        return adminDao.hasBlockedApprovals(admin.getUserId());
     }
 
     /**
      * Takes the admin's latest decision back. The applicant returns to "application pending".
-     * An approval cannot be undone once the new seller has added products.
+     * Approvals of sellers who already added products are skipped.
      *
      * @param admin the logged-in admin
+     * @param logId the decision the admin confirmed, from {@link #findLastDecision}
      * @return a short sentence that tells what was undone
-     * @throws ShopException if the user is not an admin, there is nothing to undo, or the
-     *                       decision cannot be undone any more
+     * @throws ShopException if the user is not an admin, the confirmed decision is not the
+     *                       latest one any more, or it cannot be undone
      * @throws SQLException  if the undo cannot be saved
      */
-    public String undoLastDecision(User admin) throws ShopException, SQLException {
+    public String undoLastDecision(User admin, int logId) throws ShopException, SQLException {
         requireAdmin(admin);
         UndoRecord record = adminDao.findLastUndoable(admin.getUserId());
-        if (record == null) {
-            throw new ShopException("There is nothing to undo.");
-        }
-        if (UndoRecord.SELLER_APPROVED.equals(record.getActionType())
-                && adminDao.sellerHasProducts(record.getTargetId())) {
-            throw new ShopException("This approval cannot be undone: the seller has already "
-                    + "added products.");
+        if (record == null || record.getLogId() != logId) {
+            throw new ShopException("Your list of actions changed in the meantime. Nothing was undone.");
         }
         String text = describe(record);
         if (!adminDao.undoDecision(admin.getUserId(), record)) {

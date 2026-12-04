@@ -1,5 +1,6 @@
 package com.shop.service;
 
+import com.shop.dao.LoginAttemptDao;
 import com.shop.dao.UserDao;
 import com.shop.model.User;
 import com.shop.util.PasswordUtil;
@@ -11,7 +12,41 @@ import java.util.Optional;
  */
 public class AuthService {
 
+    /** Failed logins that lock a user name. */
+    public static final int MAX_FAILED_LOGINS = 3;
+    /** Length of a lock in seconds. */
+    public static final int LOCK_SECONDS = 15;
+    /** Longest user name that is counted; longer ones cannot exist. */
+    private static final int MAX_COUNTED_LENGTH = 50;
+
     private final UserDao userDao = new UserDao();
+    /** Failed logins and locks. */
+    private final LoginAttemptDao attemptDao = new LoginAttemptDao();
+
+    /**
+     * Returns how long logging in with a user name is still locked.
+     *
+     * @param username the user name
+     * @return the remaining seconds, 0 if it is not locked
+     * @throws SQLException if the database cannot be reached
+     */
+    public int secondsLocked(String username) throws SQLException {
+        return username.length() > MAX_COUNTED_LENGTH ? 0 : attemptDao.secondsLocked(username);
+    }
+
+    /**
+     * Counts a failed login.
+     *
+     * @param username the user name that was tried
+     * @return the attempts left, 0 if the user name is locked now
+     * @throws SQLException if the database cannot be reached
+     */
+    public int recordFailure(String username) throws SQLException {
+        if (username.length() > MAX_COUNTED_LENGTH) {
+            return MAX_FAILED_LOGINS - 1;
+        }
+        return attemptDao.addFailure(username, MAX_FAILED_LOGINS, LOCK_SECONDS);
+    }
 
     /**
      * Checks whether a user name is already used.
@@ -49,6 +84,7 @@ public class AuthService {
     public Optional<User> login(String username, String password) throws SQLException {
         Optional<User> user = userDao.findByUsername(username);
         if (user.isPresent() && PasswordUtil.verify(password, user.get().getPasswordHash())) {
+            attemptDao.clear(username);
             return user;
         }
         return Optional.empty();

@@ -222,6 +222,7 @@ public class SellerMenu {
             System.out.println(statLine("Revenue (excl. VAT):", ShopFormat.money(stats.getRevenueWithoutVat())));
             System.out.println(statLine("Revenue (incl. VAT):", ShopFormat.money(stats.getRevenueWithVat())));
             System.out.println(statLine("Best-selling product:", best));
+            ConsoleUtil.info("Revenue counts your goods only, without shipping or coupons.");
         } catch (ShopException | SQLException e) {
             ConsoleUtil.error(e.getMessage());
         }

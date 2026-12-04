@@ -29,7 +29,9 @@ public final class InputHelper {
     }
 
     /**
-     * Reads one line of text (may be empty).
+     * Reads one line of text (may be empty). A real terminal is read through
+     * {@link Console}, which knows the encoding of the terminal (important for Turkish
+     * letters on Windows). Redirected input is read as UTF-8.
      *
      * @param prompt text shown before the cursor
      * @return the trimmed line
@@ -37,7 +39,15 @@ public final class InputHelper {
     public static String readLine(String prompt) {
         System.out.print(prompt);
         System.out.flush();
-        return SCANNER.nextLine().trim();
+        Console console = System.console();
+        if (console == null) {
+            return SCANNER.nextLine().trim();
+        }
+        String line = console.readLine();
+        if (line == null) {
+            throw new java.util.NoSuchElementException("Input closed");
+        }
+        return line.trim();
     }
 
     /**

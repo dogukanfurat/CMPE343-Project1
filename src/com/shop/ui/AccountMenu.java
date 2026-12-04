@@ -1,5 +1,6 @@
 package com.shop.ui;
 
+import com.shop.service.PendingUndo;
 import com.shop.model.User;
 import com.shop.service.AccountService;
 import com.shop.service.ShopException;
@@ -141,13 +142,13 @@ public class AccountMenu {
      */
     private void undoLastChange(User user) {
         try {
-            String description = accountService.describeLastChange(user);
-            if (description == null) {
+            PendingUndo last = accountService.findLastChange(user);
+            if (last == null) {
                 ConsoleUtil.info("There is nothing to undo.");
             } else {
-                System.out.println("Last change: " + description);
+                System.out.println("Last change: " + last.getDescription());
                 if (InputHelper.readYesNo("Undo this change?")) {
-                    accountService.undoLastChange(user);
+                    accountService.undoLastChange(user, last.getLogId());
                     ConsoleUtil.success("The change was undone.");
                 } else {
                     ConsoleUtil.info("Nothing was changed.");

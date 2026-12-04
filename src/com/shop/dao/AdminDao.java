@@ -52,7 +52,8 @@ public class AdminDao {
 
     private static final String UNDO_APPROVAL =
             "UPDATE users SET role = 'CUSTOMER', seller_status = 'PENDING' "
-            + "WHERE user_id = ? AND role = 'SELLER' AND seller_status = 'APPROVED'";
+            + "WHERE user_id = ? AND role = 'SELLER' AND seller_status = 'APPROVED' "
+            + "AND NOT EXISTS (SELECT 1 FROM products p WHERE p.seller_id = users.user_id)";
 
     private static final String UNDO_REJECTION =
             "UPDATE users SET seller_status = 'PENDING' "
@@ -68,7 +69,16 @@ public class AdminDao {
     private static final String SELECT_LAST_UNDOABLE =
             "SELECT log_id, action_type, target_id, old_value, new_value FROM undo_log "
             + "WHERE user_id = ? AND action_type IN ('SELLER_APPROVED', 'SELLER_REJECTED') "
-            + "AND undone = FALSE ORDER BY log_id DESC LIMIT 1";
+            + "AND undone = FALSE "
+            + "AND NOT (action_type = 'SELLER_APPROVED' AND EXISTS "
+            + "(SELECT 1 FROM products p WHERE p.seller_id = undo_log.target_id)) "
+            + "ORDER BY log_id DESC LIMIT 1";
+
+    /** Number of approvals that cannot be undone, because the seller already has products. */
+    private static final String COUNT_BLOCKED =
+            "SELECT COUNT(*) FROM undo_log u WHERE u.user_id = ? AND u.action_type = 'SELLER_APPROVED' "
+            + "AND u.undone = FALSE AND EXISTS "
+            + "(SELECT 1 FROM products p WHERE p.seller_id = u.target_id)";
 
     private static final String MARK_UNDONE =
             "UPDATE undo_log SET undone = TRUE WHERE log_id = ? AND user_id = ? AND undone = FALSE";
@@ -207,11 +217,27 @@ public class AdminDao {
     }
 
     /**
-     * Tells whether a seller already has products. Such a seller cannot be turned back
-     * into a customer, because the products would have no seller.
+     * Tells whether the admin has approvals that cannot be undone any more.
      *
-     * @param sellerId the seller to check
-     * @return {@code true} if the seller owns at least one product
+     * @param adminId the admin's user id
+     * @return {@code true} if at least one approved seller already has products
+     * @throws SQLException if the database cannot be read
+     */
+    public boolean hasBlockedApprovals(int adminId) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(COUNT_BLOCKED)) {
+            statement.setInt(1, adminId);
+            try (ResultSet rs = statement.executeQuery()) {
+                return rs.next() && rs.getInt(1) > 0;
+            }
+        }
+    }
+
+    /**
+     * Tells whether a user has added any product.
+     *
+     * @param sellerId the user id
+     * @return {@code true} if there is at least one product of this user
      * @throws SQLException if the database cannot be read
      */
     public boolean sellerHasProducts(int sellerId) throws SQLException {

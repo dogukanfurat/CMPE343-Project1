@@ -1,5 +1,7 @@
 package com.shop.service;
 
+import java.util.Locale;
+import java.text.Collator;
 import com.shop.model.Product;
 import java.util.Comparator;
 
@@ -16,7 +18,7 @@ public enum ProductSort {
     RATING("Rating", Comparator.comparing(Product::getAvgRating)),
 
     /** Sort by name, ignoring upper and lower case. */
-    NAME("Name", Comparator.comparing(Product::getName, String.CASE_INSENSITIVE_ORDER));
+    NAME("Name", Comparator.comparing(Product::getName, ProductSort::compareNames));
 
     /** Name shown in menus. */
     private final String displayName;
@@ -42,8 +44,21 @@ public enum ProductSort {
      */
     public Comparator<Product> comparator(boolean ascendingOrder) {
         Comparator<Product> main = ascendingOrder ? ascending : ascending.reversed();
-        return main.thenComparing(Product::getName, String.CASE_INSENSITIVE_ORDER)
+        return main.thenComparing(Product::getName, ProductSort::compareNames)
                 .thenComparingInt(Product::getProductId);
+    }
+
+    /**
+     * Compares two names in Turkish alphabetical order, ignoring upper and lower case.
+     *
+     * @param first  one name
+     * @param second the other name
+     * @return a negative number, zero or a positive number, as in {@link Comparator}
+     */
+    private static int compareNames(String first, String second) {
+        Collator collator = Collator.getInstance(Locale.forLanguageTag("tr-TR"));
+        collator.setStrength(Collator.SECONDARY);
+        return collator.compare(first, second);
     }
 
     /**

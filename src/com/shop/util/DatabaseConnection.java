@@ -1,5 +1,6 @@
 package com.shop.util;
 
+import java.sql.PreparedStatement;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -49,6 +50,27 @@ public final class DatabaseConnection {
             return DriverManager.getConnection(url, user, password);
         } catch (SQLException e) {
             throw new SQLException(describe(e), e.getSQLState(), e.getErrorCode(), e);
+        }
+    }
+
+    /**
+     * Checks that the tables have the columns this version needs.
+     *
+     * @param connection an open connection
+     * @throws SQLException if the schema is old or missing; the message says what to do
+     */
+    public static void checkSchema(Connection connection) throws SQLException {
+        String[] probes = {
+            "SELECT product_name FROM order_items LIMIT 0",
+            "SELECT username FROM login_attempts LIMIT 0"
+        };
+        for (String probe : probes) {
+            try (PreparedStatement statement = connection.prepareStatement(probe)) {
+                statement.executeQuery().close();
+            } catch (SQLException e) {
+                throw new SQLException("The database tables are missing or outdated. "
+                        + "Run ./scripts/setup-db.sh and start again.", e);
+            }
         }
     }
 

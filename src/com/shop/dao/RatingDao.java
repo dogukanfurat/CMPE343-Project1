@@ -39,6 +39,10 @@ public class RatingDao {
     private static final String COUNT_OWN_PRODUCT =
             "SELECT COUNT(*) FROM products WHERE product_id = ? AND seller_id = ?";
 
+    /** Locks the product, so ratings of the same product are saved one after another. */
+    private static final String LOCK_PRODUCT =
+            "SELECT product_id FROM products WHERE product_id = ? FOR UPDATE";
+
     /** Saves one rating. */
     private static final String INSERT_RATING =
             "INSERT INTO ratings (user_id, product_id, score) VALUES (?, ?, ?)";
@@ -124,6 +128,10 @@ public class RatingDao {
         try (Connection connection = DatabaseConnection.getConnection()) {
             connection.setAutoCommit(false);
             try {
+                try (PreparedStatement lock = connection.prepareStatement(LOCK_PRODUCT)) {
+                    lock.setInt(1, productId);
+                    lock.executeQuery().close();
+                }
                 try (PreparedStatement insert = connection.prepareStatement(INSERT_RATING)) {
                     insert.setInt(1, userId);
                     insert.setInt(2, productId);

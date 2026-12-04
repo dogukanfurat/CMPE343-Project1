@@ -1,5 +1,6 @@
 package com.shop.ui;
 
+import com.shop.service.PendingUndo;
 import com.shop.model.CategorySales;
 import com.shop.model.Product;
 import com.shop.model.SystemStats;
@@ -120,9 +121,10 @@ public class AdminMenu {
             System.out.println(statLine("  Admins:", String.valueOf(stats.getAdminCount())));
             System.out.println(statLine("Pending applications:", String.valueOf(stats.getPendingApplications())));
             System.out.println(statLine("Orders:", String.valueOf(stats.getOrderCount())));
-            System.out.println(statLine("Total revenue:", ShopFormat.money(stats.getTotalRevenue())));
+            System.out.println(statLine("Total paid by customers:", ShopFormat.money(stats.getTotalRevenue())));
+            ConsoleUtil.info("  (includes shipping fees, coupon discounts are subtracted)");
             System.out.println();
-            String[] headers = {"Category", "Units sold", "Revenue (incl. VAT)"};
+            String[] headers = {"Category", "Units sold", "Goods sold (incl. VAT)"};
             List<String[]> rows = new ArrayList<>();
             for (CategorySales sales : stats.getCategorySales()) {
                 rows.add(new String[] {
@@ -132,6 +134,7 @@ public class AdminMenu {
                 });
             }
             ConsoleUtil.printTable(headers, rows);
+            ConsoleUtil.info("Category figures count the goods only, without shipping or coupons.");
         } catch (ShopException | SQLException e) {
             ConsoleUtil.error(e.getMessage());
         }
@@ -147,14 +150,17 @@ public class AdminMenu {
         ConsoleUtil.clear();
         ConsoleUtil.header("Undo my last admin action");
         try {
-            String description = adminService.describeLastDecision(admin);
-            if (description == null) {
+            if (adminService.hasBlockedApprovals(admin)) {
+                ConsoleUtil.warning("Approvals of sellers who already added products cannot be undone.");
+            }
+            PendingUndo last = adminService.findLastDecision(admin);
+            if (last == null) {
                 ConsoleUtil.info("There is nothing to undo.");
             } else {
-                System.out.println("Last action: " + description);
+                System.out.println("Last action: " + last.getDescription());
                 System.out.println("Undoing it puts the application back to \"pending\".");
                 if (InputHelper.readYesNo("Undo this action?")) {
-                    adminService.undoLastDecision(admin);
+                    adminService.undoLastDecision(admin, last.getLogId());
                     ConsoleUtil.success("Done. The application is pending again.");
                 } else {
                     ConsoleUtil.info("Nothing was changed.");
