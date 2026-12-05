@@ -11,14 +11,18 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 
 /**
- * Coupon rules: after every completed purchase the customer spins a wheel of
- * fortune once and wins one coupon. Every slice of the wheel has the same chance.
+ * Coupon rules: after every completed purchase whose goods cost at least
+ * {@link #MIN_GOODS_FOR_SPIN} TL (with VAT, before any coupon), the customer spins a
+ * wheel of fortune once and wins one coupon. Every slice of the wheel has the same chance.
  * A coupon gives either a percentage or a fixed amount off and can be used once.
  *
  * @author Yağmur Çalkan
  * @version 1.0
  */
 public class CouponService {
+
+    /** Smallest goods total (with VAT, before any coupon) in TL that earns a spin. */
+    public static final BigDecimal MIN_GOODS_FOR_SPIN = new BigDecimal("150.00");
 
     /** Type of the coupon on each slice of the wheel. */
     private static final String[] SLICE_TYPES = {
@@ -71,13 +75,18 @@ public class CouponService {
      * @param order      the completed order that gives the right to spin
      * @param sliceIndex the winning slice, as returned by {@link #spin()}
      * @return the saved coupon, with its database id
-     * @throws ShopException if the order is not the user's or its coupon was already won
+     * @throws ShopException if the order is not the user's, is too small for a spin,
+     *                       or its coupon was already won
      * @throws SQLException  if the database cannot be used
      */
     public Coupon awardPrize(User user, Order order, int sliceIndex)
             throws ShopException, SQLException {
         if (order.getUserId() != user.getUserId()) {
             throw new ShopException("This order does not belong to you.");
+        }
+        if (!earnsSpin(order)) {
+            throw new ShopException("Only orders with goods of at least "
+                    + MIN_GOODS_FOR_SPIN.stripTrailingZeros().toPlainString() + " TL earn a spin.");
         }
         if (couponDao.existsForOrder(order.getOrderId())) {
             throw new ShopException("You have already won a coupon with this order.");
@@ -89,8 +98,22 @@ public class CouponService {
     }
 
     /**
-     * Returns the orders of the user that have not been used for a spin yet, oldest first.
-     * This happens if the application was closed or the database failed before the spin.
+     * Tells whether an order is big enough to earn a spin.
+     * The goods total (subtotal + VAT, before any coupon) must be at least
+     * {@link #MIN_GOODS_FOR_SPIN}.
+     *
+     * @param order the order
+     * @return {@code true} if the order earns a spin
+     */
+    public boolean earnsSpin(Order order) {
+        BigDecimal goods = order.getSubtotal().add(order.getVatTotal());
+        return goods.compareTo(MIN_GOODS_FOR_SPIN) >= 0;
+    }
+
+    /**
+     * Returns the orders of the user that earn a spin but have not been used for one yet,
+     * oldest first. This happens if the application was closed or the database failed
+     * before the spin.
      *
      * @param user the logged-in user
      * @return the orders still waiting for their coupon
@@ -99,7 +122,7 @@ public class CouponService {
     public ArrayList<Order> getOrdersAwaitingSpin(User user) throws SQLException {
         ArrayList<Order> waiting = new ArrayList<>();
         for (Order order : orderDao.findByUser(user.getUserId())) {
-            if (!couponDao.existsForOrder(order.getOrderId())) {
+            if (earnsSpin(order) && !couponDao.existsForOrder(order.getOrderId())) {
                 waiting.add(0, order);
             }
         }
@@ -150,4 +173,4 @@ public class CouponService {
      */
     public CouponService() {
     }
-}
+}

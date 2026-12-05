@@ -58,7 +58,13 @@ public class CheckoutMenu {
             order = orderService.checkout(user, coupon, summary.getTotal());
             ConsoleUtil.success("Order #" + order.getOrderId() + " placed. Please pay "
                     + ShopFormat.money(order.getTotal()) + " on delivery.");
-            new WheelOfFortune().play(user, order);
+            if (couponService.earnsSpin(order)) {
+                new WheelOfFortune().play(user, order);
+            } else {
+                ConsoleUtil.info("Orders with goods of at least "
+                        + ShopFormat.money(CouponService.MIN_GOODS_FOR_SPIN)
+                        + " win a spin on the Wheel of Fortune.");
+            }
         } catch (ShopException e) {
             ConsoleUtil.error(e.getMessage());
             ConsoleUtil.info("Nothing was charged and your cart is unchanged.");
@@ -110,4 +116,4 @@ public class CheckoutMenu {
      */
     public CheckoutMenu() {
     }
-}
+}

@@ -32,7 +32,9 @@ public class CouponMenu {
         try {
             ArrayList<Coupon> coupons = couponService.getAllCoupons(user);
             if (coupons.isEmpty()) {
-                ConsoleUtil.info("You have no coupons yet. Complete a purchase to spin the wheel!");
+                ConsoleUtil.info("You have no coupons yet. Orders with goods of at least "
+                        + CouponService.MIN_GOODS_FOR_SPIN.stripTrailingZeros().toPlainString()
+                        + " TL win a spin on the wheel!");
             } else {
                 String[] headers = {"#", "Discount", "Usable on", "Status", "Won with"};
                 List<String[]> rows = new ArrayList<>();
@@ -88,4 +90,4 @@ public class CouponMenu {
      */
     public CouponMenu() {
     }
-}
+}
