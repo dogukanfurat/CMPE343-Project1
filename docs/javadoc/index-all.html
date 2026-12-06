@@ -189,9 +189,15 @@ products (read-only), the system statistics, and taking the admin's own decision
 <dd>
 <div class="block">How much more must be bought for free shipping.</div>
 </dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#angleOf(double,int)" class="member-name-link">angleOf(double, int)</a> - Static method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Returns the angle of a point seen from the middle of the wheel:
+0 is straight up, and the angle grows clockwise up to 360.</div>
+</dd>
 <dt><a href="com/shop/ui/WheelOfFortune.html#animate(int)" class="member-name-link">animate(int)</a> - Method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
 <dd>
-<div class="block">Moves the pointer over the slices, slower and slower, until it stops on the winner.</div>
+<div class="block">Turns the wheel on the spot where it was drawn before the prompt, slows it down
+until the winning slice is under the pointer, and lets that slice blink.</div>
 </dd>
 <dt><a href="com/shop/ui/Animation.html" class="type-name-link" title="class in com.shop.ui">Animation</a> - Class in <a href="com/shop/ui/package-summary.html">com.shop.ui</a></dt>
 <dd>
@@ -290,6 +296,14 @@ products (read-only), the system statistics, and taking the admin's own decision
 <dd>
 <div class="block">Units sold of the best-selling product, 0 if nothing was sold yet.</div>
 </dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#BLINK_MS" class="member-name-link">BLINK_MS</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Wait between two blinks, in milliseconds.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#BLINKS" class="member-name-link">BLINKS</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">How many times the winning slice blinks at the end.</div>
+</dd>
 <dt><a href="com/shop/util/ConsoleUtil.html#BLUE" class="member-name-link">BLUE</a> - Static variable in class com.shop.util.<a href="com/shop/util/ConsoleUtil.html" title="class in com.shop.util">ConsoleUtil</a></dt>
 <dd>
 <div class="block">Blue text, used for headers.</div>
@@ -297,6 +311,10 @@ products (read-only), the system statistics, and taking the admin's own decision
 <dt><a href="com/shop/util/ConsoleUtil.html#BOLD" class="member-name-link">BOLD</a> - Static variable in class com.shop.util.<a href="com/shop/util/ConsoleUtil.html" title="class in com.shop.util">ConsoleUtil</a></dt>
 <dd>
 <div class="block">Bold text.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#BOX_WIDTH" class="member-name-link">BOX_WIDTH</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Width of the prize box under the wheel.</div>
 </dd>
 <dt><a href="com/shop/ui/ProductMenu.html#browse(com.shop.model.User,java.util.ArrayList,java.lang.String)" class="member-name-link">browse(User, ArrayList, String)</a> - Method in class com.shop.ui.<a href="com/shop/ui/ProductMenu.html" title="class in com.shop.ui">ProductMenu</a></dt>
 <dd>
@@ -324,7 +342,12 @@ to.</div>
 </dd>
 <dt><a href="com/shop/model/PercentageCoupon.html#calculateDiscount(java.math.BigDecimal)" class="member-name-link">calculateDiscount(BigDecimal)</a> - Method in class com.shop.model.<a href="com/shop/model/PercentageCoupon.html" title="class in com.shop.model">PercentageCoupon</a></dt>
 <dd>
-<div class="block">Returns amount x percent / 100, rounded to 2 decimal places.</div>
+<div class="block">Returns amount x percent / 100, rounded to 2 decimal places,
+but never more than <a href="com/shop/model/PercentageCoupon.html#MAX_DISCOUNT"><code>PercentageCoupon.MAX_DISCOUNT</code></a>.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#canAnimate()" class="member-name-link">canAnimate()</a> - Static method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Tells whether the console understands color and cursor codes.</div>
 </dd>
 <dt><a href="com/shop/model/Admin.html#canApplyForSeller()" class="member-name-link">canApplyForSeller()</a> - Method in class com.shop.model.<a href="com/shop/model/Admin.html" title="class in com.shop.model">Admin</a></dt>
 <dd>
@@ -423,6 +446,10 @@ change quantities or remove items.</div>
 <dd>
 <div class="block">Creates the sales numbers of a category.</div>
 </dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#center(java.lang.String,int,int)" class="member-name-link">center(String, int, int)</a> - Static method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Centers a text in a field.</div>
+</dd>
 <dt><a href="com/shop/ui/AccountMenu.html#changeName(com.shop.model.User)" class="member-name-link">changeName(User)</a> - Method in class com.shop.ui.<a href="com/shop/ui/AccountMenu.html" title="class in com.shop.ui">AccountMenu</a></dt>
 <dd>
 <div class="block">Asks for a new first name and saves it after a confirmation.</div>
@@ -512,6 +539,11 @@ scrolled into view (no effect when colors are disabled).</div>
 <dd>
 <div class="block">Forgets the failed logins after a successful one.</div>
 </dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#clearLine()" class="member-name-link">clearLine()</a> - Static method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Returns the code that clears the current console line, or nothing if
+cursor codes are turned off.</div>
+</dd>
 <dt><a href="com/shop/util/ConsoleUtil.html#code(java.lang.String)" class="member-name-link">code(String)</a> - Static method in class com.shop.util.<a href="com/shop/util/ConsoleUtil.html" title="class in com.shop.util">ConsoleUtil</a></dt>
 <dd>
 <div class="block">Returns the escape code, or an empty text when colors are disabled.</div>
@@ -540,6 +572,18 @@ scrolled into view (no effect when colors are disabled).</div>
 </dd>
 <dt><a href="com/shop/model/Product.html#condition" class="member-name-link">condition</a> - Variable in class com.shop.model.<a href="com/shop/model/Product.html" title="class in com.shop.model">Product</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#confetti" class="member-name-link">confetti</a> - Variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Random numbers for the confetti only; the prize comes from the coupon service.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#CONFETTI_CHARS" class="member-name-link">CONFETTI_CHARS</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Characters of the confetti pieces.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#CONFETTI_COLORS" class="member-name-link">CONFETTI_COLORS</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Colors of the confetti pieces.</div>
+</dd>
 <dt><a href="com/shop/util/DatabaseConnection.html#CONFIG_FILE" class="member-name-link">CONFIG_FILE</a> - Static variable in class com.shop.util.<a href="com/shop/util/DatabaseConnection.html" title="class in com.shop.util">DatabaseConnection</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/shop/util/ConsoleUtil.html" class="type-name-link" title="class in com.shop.util">ConsoleUtil</a> - Class in <a href="com/shop/util/package-summary.html">com.shop.util</a></dt>
@@ -632,8 +676,9 @@ scrolled into view (no effect when colors are disabled).</div>
 </dd>
 <dt><a href="com/shop/service/CouponService.html" class="type-name-link" title="class in com.shop.service">CouponService</a> - Class in <a href="com/shop/service/package-summary.html">com.shop.service</a></dt>
 <dd>
-<div class="block">Coupon rules: after every completed purchase the customer spins a wheel of
-fortune once and wins one coupon.</div>
+<div class="block">Coupon rules: after every completed purchase whose goods cost at least
+<a href="com/shop/service/CouponService.html#MIN_GOODS_FOR_SPIN"><code>CouponService.MIN_GOODS_FOR_SPIN</code></a> TL (with VAT, before any coupon), the customer spins a
+wheel of fortune once and wins one coupon.</div>
 </dd>
 <dt><a href="com/shop/service/CouponService.html#%3Cinit%3E()" class="member-name-link">CouponService()</a> - Constructor for class com.shop.service.<a href="com/shop/service/CouponService.html" title="class in com.shop.service">CouponService</a></dt>
 <dd>
@@ -711,10 +756,6 @@ both in one transaction.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/shop/util/DatabaseConnection.html#DEFAULT_USER" class="member-name-link">DEFAULT_USER</a> - Static variable in class com.shop.util.<a href="com/shop/util/DatabaseConnection.html" title="class in com.shop.util">DatabaseConnection</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/shop/ui/WheelOfFortune.html#DELAY_STEP_MS" class="member-name-link">DELAY_STEP_MS</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
-<dd>
-<div class="block">Extra wait added for each step, so the wheel slows down.</div>
-</dd>
 <dt><a href="com/shop/dao/CartDao.html#DELETE_ALL" class="member-name-link">DELETE_ALL</a> - Static variable in class com.shop.dao.<a href="com/shop/dao/CartDao.html" title="class in com.shop.dao">CartDao</a></dt>
 <dd>
 <div class="block">Removes every product from a user's cart.</div>
@@ -773,11 +814,19 @@ after a confirmation.</div>
 <dd>
 <div class="block">Name shown in menus.</div>
 </dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#drawWheel(double,java.lang.String,int,boolean,int,java.lang.String)" class="member-name-link">drawWheel(double, String, int, boolean, int, String)</a> - Method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Draws the pointer, the disc and the prize box.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:E">E</h2>
 <dl class="index">
 <dt><a href="com/shop/model/Coupon.html#earnedFromOrderId" class="member-name-link">earnedFromOrderId</a> - Variable in class com.shop.model.<a href="com/shop/model/Coupon.html" title="class in com.shop.model">Coupon</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/shop/service/CouponService.html#earnsSpin(com.shop.model.Order)" class="member-name-link">earnsSpin(Order)</a> - Method in class com.shop.service.<a href="com/shop/service/CouponService.html" title="class in com.shop.service">CouponService</a></dt>
+<dd>
+<div class="block">Tells whether an order is big enough to earn a spin.</div>
+</dd>
 <dt><a href="com/shop/ui/SellerMenu.html#editProduct(com.shop.model.User,com.shop.model.Product)" class="member-name-link">editProduct(User, Product)</a> - Method in class com.shop.ui.<a href="com/shop/ui/SellerMenu.html" title="class in com.shop.ui">SellerMenu</a></dt>
 <dd>
 <div class="block">Shows one product's values and lets the seller change them one by one.</div>
@@ -791,6 +840,10 @@ after a confirmation.</div>
 <dt><a href="com/shop/util/ConsoleUtil.html#error(java.lang.String)" class="member-name-link">error(String)</a> - Static method in class com.shop.util.<a href="com/shop/util/ConsoleUtil.html" title="class in com.shop.util">ConsoleUtil</a></dt>
 <dd>
 <div class="block">Prints a red error message.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#esc(java.lang.String)" class="member-name-link">esc(String)</a> - Static method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Returns an ANSI color code, or nothing if colors are turned off.</div>
 </dd>
 <dt><a href="com/shop/ui/AdminMenu.html#evaluateApplications(com.shop.model.User)" class="member-name-link">evaluateApplications(User)</a> - Method in class com.shop.ui.<a href="com/shop/ui/AdminMenu.html" title="class in com.shop.ui">AdminMenu</a></dt>
 <dd>
@@ -920,10 +973,6 @@ every category.</div>
 <dd>
 <div class="block">Returns the user name that belongs to a user id.</div>
 </dd>
-<dt><a href="com/shop/ui/WheelOfFortune.html#FIRST_DELAY_MS" class="member-name-link">FIRST_DELAY_MS</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
-<dd>
-<div class="block">Wait between two steps at the start of the spin, in milliseconds.</div>
-</dd>
 <dt><a href="com/shop/model/FixedAmountCoupon.html" class="type-name-link" title="class in com.shop.model">FixedAmountCoupon</a> - Class in <a href="com/shop/model/package-summary.html">com.shop.model</a></dt>
 <dd>
 <div class="block">A coupon that takes a fixed amount off, e.g.</div>
@@ -932,12 +981,24 @@ every category.</div>
 <dd>
 <div class="block">Creates a fixed-amount coupon.</div>
 </dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#FLASH_BACKGROUND" class="member-name-link">FLASH_BACKGROUND</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Background used to light up the winning slice when it blinks.</div>
+</dd>
 <dt><a href="com/shop/util/ConsoleUtil.html#formatRow(java.lang.String%5B%5D,int%5B%5D)" class="member-name-link">formatRow(String[], int[])</a> - Static method in class com.shop.util.<a href="com/shop/util/ConsoleUtil.html" title="class in com.shop.util">ConsoleUtil</a></dt>
 <dd>
 <div class="block">Builds one table row with every cell padded to its column width.</div>
 </dd>
 <dt><a href="com/shop/ui/Animation.html#FRAME_DELAY_MS" class="member-name-link">FRAME_DELAY_MS</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/Animation.html" title="class in com.shop.ui">Animation</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#FRAME_MS" class="member-name-link">FRAME_MS</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Wait between two pictures, in milliseconds.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#FRAMES" class="member-name-link">FRAMES</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Number of pictures drawn while the wheel turns.</div>
+</dd>
 <dt><a href="com/shop/service/CartService.html#FREE_SHIPPING_THRESHOLD" class="member-name-link">FREE_SHIPPING_THRESHOLD</a> - Static variable in class com.shop.service.<a href="com/shop/service/CartService.html" title="class in com.shop.service">CartService</a></dt>
 <dd>
 <div class="block">Goods total (with VAT) in TL from which shipping is free.</div>
@@ -1152,7 +1213,8 @@ before this coupon can be used.</div>
 </dd>
 <dt><a href="com/shop/service/CouponService.html#getOrdersAwaitingSpin(com.shop.model.User)" class="member-name-link">getOrdersAwaitingSpin(User)</a> - Method in class com.shop.service.<a href="com/shop/service/CouponService.html" title="class in com.shop.service">CouponService</a></dt>
 <dd>
-<div class="block">Returns the orders of the user that have not been used for a spin yet, oldest first.</div>
+<div class="block">Returns the orders of the user that earn a spin but have not been used for one yet,
+oldest first.</div>
 </dd>
 <dt><a href="com/shop/model/SellerStats.html#getOutOfStockCount()" class="member-name-link">getOutOfStockCount()</a> - Method in class com.shop.model.<a href="com/shop/model/SellerStats.html" title="class in com.shop.model">SellerStats</a></dt>
 <dd>
@@ -1253,6 +1315,10 @@ before this coupon can be used.</div>
 <dt><a href="com/shop/model/Coupon.html#getRequirement()" class="member-name-link">getRequirement()</a> - Method in class com.shop.model.<a href="com/shop/model/Coupon.html" title="class in com.shop.model">Coupon</a></dt>
 <dd>
 <div class="block">Returns the usage rule of the coupon for the user.</div>
+</dd>
+<dt><a href="com/shop/model/PercentageCoupon.html#getRequirement()" class="member-name-link">getRequirement()</a> - Method in class com.shop.model.<a href="com/shop/model/PercentageCoupon.html" title="class in com.shop.model">PercentageCoupon</a></dt>
+<dd>
+<div class="block">Returns a text such as "any cart, at most 200 TL off".</div>
 </dd>
 <dt><a href="com/shop/model/SellerStats.html#getRevenueWithoutVat()" class="member-name-link">getRevenueWithoutVat()</a> - Method in class com.shop.model.<a href="com/shop/model/SellerStats.html" title="class in com.shop.model">SellerStats</a></dt>
 <dd>
@@ -1497,6 +1563,14 @@ before this coupon can be used.</div>
 <dd>
 <div class="block">Furniture and household goods.</div>
 </dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#HUB_BACKGROUND" class="member-name-link">HUB_BACKGROUND</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Background of the hub in the middle of the wheel.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#hubChar(java.lang.String,int,int)" class="member-name-link">hubChar(String, int, int)</a> - Static method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Returns the character of the hub at a cell: the hub text sits on the middle line.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:I">I</h2>
 <dl class="index">
@@ -1640,6 +1714,15 @@ before this coupon can be used.</div>
 </dl>
 <h2 class="title" id="I:L">L</h2>
 <dl class="index">
+<dt><a href="com/shop/ui/WheelOfFortune.html#legendEntry(int,boolean)" class="member-name-link">legendEntry(int, boolean)</a> - Method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Builds one line of the legend shown to the right of the wheel:
+the color of a slice, its prize, and an arrow if the pointer is on it.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#LIGHT_COLORS" class="member-name-link">LIGHT_COLORS</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">The two colors of the rim lights; they swap places so the lights seem to run.</div>
+</dd>
 <dt><a href="com/shop/ui/ShopFormat.html#line(java.lang.String,java.lang.String)" class="member-name-link">line(String, String)</a> - Static method in class com.shop.ui.<a href="com/shop/ui/ShopFormat.html" title="class in com.shop.ui">ShopFormat</a></dt>
 <dd>
 <div class="block">Formats one line of the price breakdown with the amount right-aligned.</div>
@@ -1772,6 +1855,10 @@ or the login gets locked.</div>
 <dd>
 <div class="block">Longest user name that is counted; longer ones cannot exist.</div>
 </dd>
+<dt><a href="com/shop/model/PercentageCoupon.html#MAX_DISCOUNT" class="member-name-link">MAX_DISCOUNT</a> - Static variable in class com.shop.model.<a href="com/shop/model/PercentageCoupon.html" title="class in com.shop.model">PercentageCoupon</a></dt>
+<dd>
+<div class="block">The largest discount in TL a percentage coupon can give.</div>
+</dd>
 <dt><a href="com/shop/service/AuthService.html#MAX_FAILED_LOGINS" class="member-name-link">MAX_FAILED_LOGINS</a> - Static variable in class com.shop.service.<a href="com/shop/service/AuthService.html" title="class in com.shop.service">AuthService</a></dt>
 <dd>
 <div class="block">Failed logins that lock a user name.</div>
@@ -1799,6 +1886,10 @@ or the login gets locked.</div>
 <dt><a href="com/shop/service/SellerService.html#MAX_VAT_RATE" class="member-name-link">MAX_VAT_RATE</a> - Static variable in class com.shop.service.<a href="com/shop/service/SellerService.html" title="class in com.shop.service">SellerService</a></dt>
 <dd>
 <div class="block">The largest VAT rate the database column (DECIMAL(4,2)) can hold.</div>
+</dd>
+<dt><a href="com/shop/service/CouponService.html#MIN_GOODS_FOR_SPIN" class="member-name-link">MIN_GOODS_FOR_SPIN</a> - Static variable in class com.shop.service.<a href="com/shop/service/CouponService.html" title="class in com.shop.service">CouponService</a></dt>
+<dd>
+<div class="block">Smallest goods total (with VAT, before any coupon) in TL that earns a spin.</div>
 </dd>
 <dt><a href="com/shop/util/Validator.html#MIN_PASSWORD_LENGTH" class="member-name-link">MIN_PASSWORD_LENGTH</a> - Static variable in class com.shop.util.<a href="com/shop/util/Validator.html" title="class in com.shop.util">Validator</a></dt>
 <dd>&nbsp;</dd>
@@ -2060,6 +2151,14 @@ subtotal + VAT + shipping fee - discount = total.</div>
 <dd>
 <div class="block">Prints a numbered table of cart items.</div>
 </dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#printConfetti()" class="member-name-link">printConfetti()</a> - Method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Prints two lines of colored confetti under the wheel.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#printLegend()" class="member-name-link">printLegend()</a> - Method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Prints every slice in two lines of four.</div>
+</dd>
 <dt><a href="com/shop/ui/PurchaseHistoryMenu.html#printOrder(com.shop.model.Order)" class="member-name-link">printOrder(Order)</a> - Method in class com.shop.ui.<a href="com/shop/ui/PurchaseHistoryMenu.html" title="class in com.shop.ui">PurchaseHistoryMenu</a></dt>
 <dd>
 <div class="block">Prints one order with its items and price breakdown.</div>
@@ -2067,10 +2166,6 @@ subtotal + VAT + shipping fee - discount = total.</div>
 <dt><a href="com/shop/ui/ShopFormat.html#printProducts(java.util.List)" class="member-name-link">printProducts(List)</a> - Static method in class com.shop.ui.<a href="com/shop/ui/ShopFormat.html" title="class in com.shop.ui">ShopFormat</a></dt>
 <dd>
 <div class="block">Prints a table of products.</div>
-</dd>
-<dt><a href="com/shop/ui/WheelOfFortune.html#printSlices()" class="member-name-link">printSlices()</a> - Method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
-<dd>
-<div class="block">Prints all slices of the wheel, so the user sees what can be won.</div>
 </dd>
 <dt><a href="com/shop/ui/ShopFormat.html#printSummary(com.shop.model.PriceSummary)" class="member-name-link">printSummary(PriceSummary)</a> - Static method in class com.shop.ui.<a href="com/shop/ui/ShopFormat.html" title="class in com.shop.ui">ShopFormat</a></dt>
 <dd>
@@ -2193,6 +2288,10 @@ and adding products to the cart.</div>
 </dl>
 <h2 class="title" id="I:R">R</h2>
 <dl class="index">
+<dt><a href="com/shop/ui/WheelOfFortune.html#RADIUS" class="member-name-link">RADIUS</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Radius of the disc in lines.</div>
+</dd>
 <dt><a href="com/shop/service/CouponService.html#RANDOM" class="member-name-link">RANDOM</a> - Static variable in class com.shop.service.<a href="com/shop/service/CouponService.html" title="class in com.shop.service">CouponService</a></dt>
 <dd>
 <div class="block">Random numbers for the wheel (the same class as in the course's dice examples).</div>
@@ -2315,6 +2414,10 @@ only once, and never his/her own product.</div>
 <dd>
 <div class="block">Red text, used for errors.</div>
 </dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#redrawWheel(double,java.lang.String,int,boolean,int,java.lang.String)" class="member-name-link">redrawWheel(double, String, int, boolean, int, String)</a> - Method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Moves the cursor back to the first line of the wheel and draws it again.</div>
+</dd>
 <dt><a href="com/shop/ui/AuthMenu.html#register()" class="member-name-link">register()</a> - Method in class com.shop.ui.<a href="com/shop/ui/AuthMenu.html" title="class in com.shop.ui">AuthMenu</a></dt>
 <dd>
 <div class="block">Asks for the details of a new customer account and saves it.</div>
@@ -2393,16 +2496,16 @@ only once, and never his/her own product.</div>
 <dd>
 <div class="block">Total revenue with VAT.</div>
 </dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#RIM_BACKGROUND" class="member-name-link">RIM_BACKGROUND</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Background of the rim with the lights.</div>
+</dd>
 <dt><a href="com/shop/model/Role.html" class="type-name-link" title="enum class in com.shop.model">Role</a> - Enum Class in <a href="com/shop/model/package-summary.html">com.shop.model</a></dt>
 <dd>
 <div class="block">The role of a user in the system.</div>
 </dd>
 <dt><a href="com/shop/model/Role.html#%3Cinit%3E()" class="member-name-link">Role()</a> - Constructor for enum class com.shop.model.<a href="com/shop/model/Role.html" title="enum class in com.shop.model">Role</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/shop/ui/WheelOfFortune.html#ROUNDS" class="member-name-link">ROUNDS</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
-<dd>
-<div class="block">Full rounds the pointer makes before it starts to stop.</div>
-</dd>
 </dl>
 <h2 class="title" id="I:S">S</h2>
 <dl class="index">
@@ -2765,7 +2868,15 @@ and which product sold best.</div>
 </dd>
 <dt><a href="com/shop/ui/WheelOfFortune.html#sleep(int)" class="member-name-link">sleep(int)</a> - Static method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
 <dd>
-<div class="block">Waits for the given time.</div>
+<div class="block">Waits for the given time; an interruption only ends the wait early.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#SLICE_BACKGROUNDS" class="member-name-link">SLICE_BACKGROUNDS</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">ANSI background color of each slice; all eight differ clearly, neighbors most of all.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#SLICE_TEXT" class="member-name-link">SLICE_TEXT</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Text color that is easy to read on each slice color: black on light, white on dark.</div>
 </dd>
 <dt><a href="com/shop/service/CouponService.html#SLICE_TYPES" class="member-name-link">SLICE_TYPES</a> - Static variable in class com.shop.service.<a href="com/shop/service/CouponService.html" title="class in com.shop.service">CouponService</a></dt>
 <dd>
@@ -2774,6 +2885,10 @@ and which product sold best.</div>
 <dt><a href="com/shop/service/CouponService.html#SLICE_VALUES" class="member-name-link">SLICE_VALUES</a> - Static variable in class com.shop.service.<a href="com/shop/service/CouponService.html" title="class in com.shop.service">CouponService</a></dt>
 <dd>
 <div class="block">Value of the coupon on each slice: a percentage or an amount in TL.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#sliceAt(double,double)" class="member-name-link">sliceAt(double, double)</a> - Method in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Returns the slice found at an angle of the screen when the wheel has turned.</div>
 </dd>
 <dt><a href="com/shop/ui/ProductMenu.html#sort(java.util.ArrayList,java.lang.String)" class="member-name-link">sort(ArrayList, String)</a> - Method in class com.shop.ui.<a href="com/shop/ui/ProductMenu.html" title="class in com.shop.ui">ProductMenu</a></dt>
 <dd>
@@ -2888,6 +3003,10 @@ how many orders were placed, the total revenue and the sales of each category.</
 <dt><a href="com/shop/model/SystemStats.html#totalRevenue" class="member-name-link">totalRevenue</a> - Variable in class com.shop.model.<a href="com/shop/model/SystemStats.html" title="class in com.shop.model">SystemStats</a></dt>
 <dd>
 <div class="block">Total of all orders: what the customers have to pay, VAT and shipping included.</div>
+</dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#TURNS" class="member-name-link">TURNS</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Full turns the wheel makes before it stops.</div>
 </dd>
 <dt><a href="com/shop/ui/Animation.html#typeText(java.lang.String)" class="member-name-link">typeText(String)</a> - Static method in class com.shop.ui.<a href="com/shop/ui/Animation.html" title="class in com.shop.ui">Animation</a></dt>
 <dd>
@@ -3124,13 +3243,17 @@ the order they are declared.</div>
 <dd>
 <div class="block">Prints a yellow warning message.</div>
 </dd>
+<dt><a href="com/shop/ui/WheelOfFortune.html#WHEEL_LINES" class="member-name-link">WHEEL_LINES</a> - Static variable in class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
+<dd>
+<div class="block">Number of lines one drawing of the wheel takes: pointer, disc, gap, prize box.</div>
+</dd>
 <dt><a href="com/shop/ui/WheelOfFortune.html" class="type-name-link" title="class in com.shop.ui">WheelOfFortune</a> - Class in <a href="com/shop/ui/package-summary.html">com.shop.ui</a></dt>
 <dd>
 <div class="block">The wheel of fortune shown after a completed purchase.</div>
 </dd>
 <dt><a href="com/shop/ui/WheelOfFortune.html#%3Cinit%3E()" class="member-name-link">WheelOfFortune()</a> - Constructor for class com.shop.ui.<a href="com/shop/ui/WheelOfFortune.html" title="class in com.shop.ui">WheelOfFortune</a></dt>
 <dd>
-<div class="block">Creates a new wheel screen.</div>
+<div class="block">Creates a new wheel of fortune.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:Y">Y</h2>

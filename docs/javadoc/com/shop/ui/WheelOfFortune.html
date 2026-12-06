@@ -58,10 +58,24 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
-<li><a href="#ROUNDS" tabindex="0">ROUNDS</a></li>
-<li><a href="#FIRST_DELAY_MS" tabindex="0">FIRST_DELAY_MS</a></li>
-<li><a href="#DELAY_STEP_MS" tabindex="0">DELAY_STEP_MS</a></li>
+<li><a href="#RADIUS" tabindex="0">RADIUS</a></li>
+<li><a href="#WHEEL_LINES" tabindex="0">WHEEL_LINES</a></li>
+<li><a href="#TURNS" tabindex="0">TURNS</a></li>
+<li><a href="#FRAMES" tabindex="0">FRAMES</a></li>
+<li><a href="#FRAME_MS" tabindex="0">FRAME_MS</a></li>
+<li><a href="#BLINKS" tabindex="0">BLINKS</a></li>
+<li><a href="#BLINK_MS" tabindex="0">BLINK_MS</a></li>
+<li><a href="#BOX_WIDTH" tabindex="0">BOX_WIDTH</a></li>
+<li><a href="#SLICE_BACKGROUNDS" tabindex="0">SLICE_BACKGROUNDS</a></li>
+<li><a href="#SLICE_TEXT" tabindex="0">SLICE_TEXT</a></li>
+<li><a href="#FLASH_BACKGROUND" tabindex="0">FLASH_BACKGROUND</a></li>
+<li><a href="#HUB_BACKGROUND" tabindex="0">HUB_BACKGROUND</a></li>
+<li><a href="#RIM_BACKGROUND" tabindex="0">RIM_BACKGROUND</a></li>
+<li><a href="#LIGHT_COLORS" tabindex="0">LIGHT_COLORS</a></li>
+<li><a href="#CONFETTI_COLORS" tabindex="0">CONFETTI_COLORS</a></li>
+<li><a href="#CONFETTI_CHARS" tabindex="0">CONFETTI_CHARS</a></li>
 <li><a href="#couponService" tabindex="0">couponService</a></li>
+<li><a href="#confetti" tabindex="0">confetti</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
@@ -72,8 +86,19 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#play(com.shop.model.User,com.shop.model.Order)" tabindex="0">play(User, Order)</a></li>
-<li><a href="#printSlices()" tabindex="0">printSlices()</a></li>
 <li><a href="#animate(int)" tabindex="0">animate(int)</a></li>
+<li><a href="#redrawWheel(double,java.lang.String,int,boolean,int,java.lang.String)" tabindex="0">redrawWheel(double, String, int, boolean, int, String)</a></li>
+<li><a href="#drawWheel(double,java.lang.String,int,boolean,int,java.lang.String)" tabindex="0">drawWheel(double, String, int, boolean, int, String)</a></li>
+<li><a href="#hubChar(java.lang.String,int,int)" tabindex="0">hubChar(String, int, int)</a></li>
+<li><a href="#angleOf(double,int)" tabindex="0">angleOf(double, int)</a></li>
+<li><a href="#sliceAt(double,double)" tabindex="0">sliceAt(double, double)</a></li>
+<li><a href="#legendEntry(int,boolean)" tabindex="0">legendEntry(int, boolean)</a></li>
+<li><a href="#printLegend()" tabindex="0">printLegend()</a></li>
+<li><a href="#printConfetti()" tabindex="0">printConfetti()</a></li>
+<li><a href="#canAnimate()" tabindex="0">canAnimate()</a></li>
+<li><a href="#esc(java.lang.String)" tabindex="0">esc(String)</a></li>
+<li><a href="#clearLine()" tabindex="0">clearLine()</a></li>
+<li><a href="#center(java.lang.String,int,int)" tabindex="0">center(String, int, int)</a></li>
 <li><a href="#sleep(int)" tabindex="0">sleep(int)</a></li>
 </ol>
 </li>
@@ -93,10 +118,20 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">WheelOfFortune</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The wheel of fortune shown after a completed purchase. The customer spins it
-once per order; the pointer runs over the slices, slows down and stops on the prize.</div>
+once per order.
+
+<p>The wheel is a round disc of eight colored slices with chasing lights on its rim
+and a fixed pointer on top. It turns, slows down like a real wheel, stops with the
+prize under the pointer, blinks and throws confetti. Only spaces, plain ASCII
+characters and ANSI colors are used, so it looks the same in every console that
+shows the application's colors. With NO_COLOR set, the cursor cannot be moved either,
+so only the slices and the prize are listed.</p>
+
+<p>The prize is chosen by <a href="../service/CouponService.html#spin()"><code>CouponService.spin()</code></a> before the animation starts;
+the animation only shows it.</p></div>
 <dl class="notes">
 <dt>Version:</dt>
-<dd>1.0</dd>
+<dd>2.0</dd>
 <dt>Author:</dt>
 <dd>Yağmur Çalkan</dd>
 </dl>
@@ -113,25 +148,95 @@ once per order; the pointer runs over the slices, slows down and stops on the pr
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#BLINK_MS" class="member-name-link">BLINK_MS</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Wait between two blinks, in milliseconds.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#BLINKS" class="member-name-link">BLINKS</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">How many times the winning slice blinks at the end.</div>
+</div>
+<div class="col-first even-row-color"><code>private static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#BOX_WIDTH" class="member-name-link">BOX_WIDTH</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Width of the prize box under the wheel.</div>
+</div>
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#confetti" class="member-name-link">confetti</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Random numbers for the confetti only; the prize comes from the coupon service.</div>
+</div>
+<div class="col-first even-row-color"><code>private static final char[]</code></div>
+<div class="col-second even-row-color"><code><a href="#CONFETTI_CHARS" class="member-name-link">CONFETTI_CHARS</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Characters of the confetti pieces.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
+<div class="col-second odd-row-color"><code><a href="#CONFETTI_COLORS" class="member-name-link">CONFETTI_COLORS</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Colors of the confetti pieces.</div>
+</div>
 <div class="col-first even-row-color"><code>private final <a href="../service/CouponService.html" title="class in com.shop.service">CouponService</a></code></div>
 <div class="col-second even-row-color"><code><a href="#couponService" class="member-name-link">couponService</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Coupon rules and the wheel itself.</div>
 </div>
-<div class="col-first odd-row-color"><code>private static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#DELAY_STEP_MS" class="member-name-link">DELAY_STEP_MS</a></code></div>
+<div class="col-first odd-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#FLASH_BACKGROUND" class="member-name-link">FLASH_BACKGROUND</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Extra wait added for each step, so the wheel slows down.</div>
+<div class="block">Background used to light up the winning slice when it blinks.</div>
 </div>
 <div class="col-first even-row-color"><code>private static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#FIRST_DELAY_MS" class="member-name-link">FIRST_DELAY_MS</a></code></div>
+<div class="col-second even-row-color"><code><a href="#FRAME_MS" class="member-name-link">FRAME_MS</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Wait between two steps at the start of the spin, in milliseconds.</div>
+<div class="block">Wait between two pictures, in milliseconds.</div>
 </div>
 <div class="col-first odd-row-color"><code>private static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#ROUNDS" class="member-name-link">ROUNDS</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#FRAMES" class="member-name-link">FRAMES</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Full rounds the pointer makes before it starts to stop.</div>
+<div class="block">Number of pictures drawn while the wheel turns.</div>
+</div>
+<div class="col-first even-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#HUB_BACKGROUND" class="member-name-link">HUB_BACKGROUND</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Background of the hub in the middle of the wheel.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
+<div class="col-second odd-row-color"><code><a href="#LIGHT_COLORS" class="member-name-link">LIGHT_COLORS</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The two colors of the rim lights; they swap places so the lights seem to run.</div>
+</div>
+<div class="col-first even-row-color"><code>private static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#RADIUS" class="member-name-link">RADIUS</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Radius of the disc in lines.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#RIM_BACKGROUND" class="member-name-link">RIM_BACKGROUND</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Background of the rim with the lights.</div>
+</div>
+<div class="col-first even-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
+<div class="col-second even-row-color"><code><a href="#SLICE_BACKGROUNDS" class="member-name-link">SLICE_BACKGROUNDS</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">ANSI background color of each slice; all eight differ clearly, neighbors most of all.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
+<div class="col-second odd-row-color"><code><a href="#SLICE_TEXT" class="member-name-link">SLICE_TEXT</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Text color that is easy to read on each slice color: black on light, white on dark.</div>
+</div>
+<div class="col-first even-row-color"><code>private static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#TURNS" class="member-name-link">TURNS</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Full turns the wheel makes before it stops.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#WHEEL_LINES" class="member-name-link">WHEEL_LINES</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Number of lines one drawing of the wheel takes: pointer, disc, gap, prize box.</div>
 </div>
 </div>
 </section>
@@ -146,7 +251,7 @@ once per order; the pointer runs over the slices, slows down and stops on the pr
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">WheelOfFortune</a>()</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new wheel screen.</div>
+<div class="block">Creates a new wheel of fortune.</div>
 </div>
 </div>
 </section>
@@ -162,10 +267,65 @@ once per order; the pointer runs over the slices, slows down and stops on the pr
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#animate(int)" class="member-name-link">animate</a><wbr>(int&nbsp;winner)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#angleOf(double,int)" class="member-name-link">angleOf</a><wbr>(double&nbsp;x,
+ int&nbsp;row)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns the angle of a point seen from the middle of the wheel:
+0 is straight up, and the angle grows clockwise up to 360.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#animate(int)" class="member-name-link">animate</a><wbr>(int&nbsp;winner)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Turns the wheel on the spot where it was drawn before the prompt, slows it down
+until the winning slice is under the pointer, and lets that slice blink.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#canAnimate()" class="member-name-link">canAnimate</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Tells whether the console understands color and cursor codes.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#center(java.lang.String,int,int)" class="member-name-link">center</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+ int&nbsp;width,
+ int&nbsp;visibleLength)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Centers a text in a field.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#clearLine()" class="member-name-link">clearLine</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns the code that clears the current console line, or nothing if
+cursor codes are turned off.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#drawWheel(double,java.lang.String,int,boolean,int,java.lang.String)" class="member-name-link">drawWheel</a><wbr>(double&nbsp;rotation,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hub,
+ int&nbsp;flashed,
+ boolean&nbsp;flashOn,
+ int&nbsp;phase,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;prize)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Draws the pointer, the disc and the prize box.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#esc(java.lang.String)" class="member-name-link">esc</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;code)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns an ANSI color code, or nothing if colors are turned off.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static char</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hubChar(java.lang.String,int,int)" class="member-name-link">hubChar</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hub,
+ int&nbsp;row,
+ int&nbsp;col)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns the character of the hub at a cell: the hub text sits on the middle line.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#legendEntry(int,boolean)" class="member-name-link">legendEntry</a><wbr>(int&nbsp;index,
+ boolean&nbsp;marked)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Moves the pointer over the slices, slower and slower, until it stops on the winner.</div>
+<div class="block">Builds one line of the legend shown to the right of the wheel:
+the color of a slice, its prize, and an arrow if the pointer is on it.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#play(com.shop.model.User,com.shop.model.Order)" class="member-name-link">play</a><wbr>(<a href="../model/User.html" title="class in com.shop.model">User</a>&nbsp;user,
@@ -174,14 +334,35 @@ once per order; the pointer runs over the slices, slows down and stops on the pr
 <div class="block">Lets the user spin the wheel for an order and shows the prize.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#printSlices()" class="member-name-link">printSlices</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#printConfetti()" class="member-name-link">printConfetti</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Prints all slices of the wheel, so the user sees what can be won.</div>
+<div class="block">Prints two lines of colored confetti under the wheel.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#printLegend()" class="member-name-link">printLegend</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Prints every slice in two lines of four.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#redrawWheel(double,java.lang.String,int,boolean,int,java.lang.String)" class="member-name-link">redrawWheel</a><wbr>(double&nbsp;rotation,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hub,
+ int&nbsp;flashed,
+ boolean&nbsp;flashOn,
+ int&nbsp;phase,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;prize)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Moves the cursor back to the first line of the wheel and draws it again.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sleep(int)" class="member-name-link">sleep</a><wbr>(int&nbsp;millis)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Waits for the given time.</div>
+<div class="block">Waits for the given time; an interruption only ends the wait early.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sliceAt(double,double)" class="member-name-link">sliceAt</a><wbr>(double&nbsp;screenAngle,
+ double&nbsp;rotation)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the slice found at an angle of the screen when the wheel has turned.</div>
 </div>
 </div>
 </div>
@@ -201,16 +382,16 @@ once per order; the pointer runs over the slices, slows down and stops on the pr
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="ROUNDS">
-<h3>ROUNDS</h3>
+<section class="detail" id="RADIUS">
+<h3>RADIUS</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ROUNDS</span></div>
-<div class="block">Full rounds the pointer makes before it starts to stop.</div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">RADIUS</span></div>
+<div class="block">Radius of the disc in lines.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
 <ul class="tag-list">
-<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.ROUNDS">Constant Field Values</a></li>
+<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.RADIUS">Constant Field Values</a></li>
 </ul>
 </dd>
 </dl>
@@ -218,16 +399,16 @@ once per order; the pointer runs over the slices, slows down and stops on the pr
 </section>
 </li>
 <li>
-<section class="detail" id="FIRST_DELAY_MS">
-<h3>FIRST_DELAY_MS</h3>
+<section class="detail" id="WHEEL_LINES">
+<h3>WHEEL_LINES</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">FIRST_DELAY_MS</span></div>
-<div class="block">Wait between two steps at the start of the spin, in milliseconds.</div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">WHEEL_LINES</span></div>
+<div class="block">Number of lines one drawing of the wheel takes: pointer, disc, gap, prize box.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
 <ul class="tag-list">
-<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.FIRST_DELAY_MS">Constant Field Values</a></li>
+<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.WHEEL_LINES">Constant Field Values</a></li>
 </ul>
 </dd>
 </dl>
@@ -235,19 +416,200 @@ once per order; the pointer runs over the slices, slows down and stops on the pr
 </section>
 </li>
 <li>
-<section class="detail" id="DELAY_STEP_MS">
-<h3>DELAY_STEP_MS</h3>
+<section class="detail" id="TURNS">
+<h3>TURNS</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">DELAY_STEP_MS</span></div>
-<div class="block">Extra wait added for each step, so the wheel slows down.</div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">TURNS</span></div>
+<div class="block">Full turns the wheel makes before it stops.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
 <ul class="tag-list">
-<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.DELAY_STEP_MS">Constant Field Values</a></li>
+<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.TURNS">Constant Field Values</a></li>
 </ul>
 </dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="FRAMES">
+<h3>FRAMES</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">FRAMES</span></div>
+<div class="block">Number of pictures drawn while the wheel turns.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.FRAMES">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="FRAME_MS">
+<h3>FRAME_MS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">FRAME_MS</span></div>
+<div class="block">Wait between two pictures, in milliseconds.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.FRAME_MS">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="BLINKS">
+<h3>BLINKS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">BLINKS</span></div>
+<div class="block">How many times the winning slice blinks at the end.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.BLINKS">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="BLINK_MS">
+<h3>BLINK_MS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">BLINK_MS</span></div>
+<div class="block">Wait between two blinks, in milliseconds.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.BLINK_MS">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="BOX_WIDTH">
+<h3>BOX_WIDTH</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">BOX_WIDTH</span></div>
+<div class="block">Width of the prize box under the wheel.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.BOX_WIDTH">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="SLICE_BACKGROUNDS">
+<h3>SLICE_BACKGROUNDS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name">SLICE_BACKGROUNDS</span></div>
+<div class="block">ANSI background color of each slice; all eight differ clearly, neighbors most of all.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="SLICE_TEXT">
+<h3>SLICE_TEXT</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name">SLICE_TEXT</span></div>
+<div class="block">Text color that is easy to read on each slice color: black on light, white on dark.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="FLASH_BACKGROUND">
+<h3>FLASH_BACKGROUND</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">FLASH_BACKGROUND</span></div>
+<div class="block">Background used to light up the winning slice when it blinks.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.FLASH_BACKGROUND">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="HUB_BACKGROUND">
+<h3>HUB_BACKGROUND</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">HUB_BACKGROUND</span></div>
+<div class="block">Background of the hub in the middle of the wheel.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.HUB_BACKGROUND">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="RIM_BACKGROUND">
+<h3>RIM_BACKGROUND</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">RIM_BACKGROUND</span></div>
+<div class="block">Background of the rim with the lights.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../constant-values.html#com.shop.ui.WheelOfFortune.RIM_BACKGROUND">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="LIGHT_COLORS">
+<h3>LIGHT_COLORS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name">LIGHT_COLORS</span></div>
+<div class="block">The two colors of the rim lights; they swap places so the lights seem to run.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="CONFETTI_COLORS">
+<h3>CONFETTI_COLORS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name">CONFETTI_COLORS</span></div>
+<div class="block">Colors of the confetti pieces.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="CONFETTI_CHARS">
+<h3>CONFETTI_CHARS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">char[]</span>&nbsp;<span class="element-name">CONFETTI_CHARS</span></div>
+<div class="block">Characters of the confetti pieces.</div>
 </div>
 </section>
 </li>
@@ -257,6 +619,15 @@ once per order; the pointer runs over the slices, slows down and stops on the pr
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../service/CouponService.html" title="class in com.shop.service">CouponService</a></span>&nbsp;<span class="element-name">couponService</span></div>
 <div class="block">Coupon rules and the wheel itself.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="confetti">
+<h3>confetti</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a></span>&nbsp;<span class="element-name">confetti</span></div>
+<div class="block">Random numbers for the confetti only; the prize comes from the coupon service.</div>
 </div>
 </section>
 </li>
@@ -273,7 +644,7 @@ once per order; the pointer runs over the slices, slows down and stops on the pr
 <h3>WheelOfFortune</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">WheelOfFortune</span>()</div>
-<div class="block">Creates a new wheel screen.</div>
+<div class="block">Creates a new wheel of fortune.</div>
 </div>
 </section>
 </li>
@@ -302,23 +673,217 @@ Errors are shown as messages; they never stop the application.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="printSlices()">
-<h3>printSlices</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">printSlices</span>()</div>
-<div class="block">Prints all slices of the wheel, so the user sees what can be won.</div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="animate(int)">
 <h3>animate</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">animate</span><wbr><span class="parameters">(int&nbsp;winner)</span></div>
-<div class="block">Moves the pointer over the slices, slower and slower, until it stops on the winner.</div>
+<div class="block">Turns the wheel on the spot where it was drawn before the prompt, slows it down
+until the winning slice is under the pointer, and lets that slice blink.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>winner</code> - the index of the winning slice</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="redrawWheel(double,java.lang.String,int,boolean,int,java.lang.String)">
+<h3>redrawWheel</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">redrawWheel</span><wbr><span class="parameters">(double&nbsp;rotation,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hub,
+ int&nbsp;flashed,
+ boolean&nbsp;flashOn,
+ int&nbsp;phase,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;prize)</span></div>
+<div class="block">Moves the cursor back to the first line of the wheel and draws it again.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>rotation</code> - how far the wheel has turned, in degrees clockwise</dd>
+<dd><code>hub</code> - the text in the middle of the wheel</dd>
+<dd><code>flashed</code> - the slice that may be lit up, or -1 for none</dd>
+<dd><code>flashOn</code> - whether that slice is lit up now</dd>
+<dd><code>phase</code> - a counter that moves the rim lights</dd>
+<dd><code>prize</code> - the text shown in the box under the wheel</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="drawWheel(double,java.lang.String,int,boolean,int,java.lang.String)">
+<h3>drawWheel</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">drawWheel</span><wbr><span class="parameters">(double&nbsp;rotation,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hub,
+ int&nbsp;flashed,
+ boolean&nbsp;flashOn,
+ int&nbsp;phase,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;prize)</span></div>
+<div class="block">Draws the pointer, the disc and the prize box.
+Each line is cleared before it is written, so no old characters stay.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>rotation</code> - how far the wheel has turned, in degrees clockwise</dd>
+<dd><code>hub</code> - the text in the middle of the wheel</dd>
+<dd><code>flashed</code> - the slice that may be lit up, or -1 for none</dd>
+<dd><code>flashOn</code> - whether that slice is lit up now</dd>
+<dd><code>phase</code> - a counter that moves the rim lights</dd>
+<dd><code>prize</code> - the text shown in the box under the wheel</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="hubChar(java.lang.String,int,int)">
+<h3>hubChar</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">char</span>&nbsp;<span class="element-name">hubChar</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hub,
+ int&nbsp;row,
+ int&nbsp;col)</span></div>
+<div class="block">Returns the character of the hub at a cell: the hub text sits on the middle line.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>hub</code> - the text in the middle of the wheel</dd>
+<dd><code>row</code> - the line of the cell, 0 is the middle</dd>
+<dd><code>col</code> - the column of the cell, 0 is the middle</dd>
+<dt>Returns:</dt>
+<dd>the character to draw there</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="angleOf(double,int)">
+<h3>angleOf</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">angleOf</span><wbr><span class="parameters">(double&nbsp;x,
+ int&nbsp;row)</span></div>
+<div class="block">Returns the angle of a point seen from the middle of the wheel:
+0 is straight up, and the angle grows clockwise up to 360.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>x</code> - the horizontal distance from the middle (already halved for the font)</dd>
+<dd><code>row</code> - the line distance from the middle, positive downwards</dd>
+<dt>Returns:</dt>
+<dd>the angle in degrees, from 0 (inclusive) to 360 (exclusive)</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sliceAt(double,double)">
+<h3>sliceAt</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">sliceAt</span><wbr><span class="parameters">(double&nbsp;screenAngle,
+ double&nbsp;rotation)</span></div>
+<div class="block">Returns the slice found at an angle of the screen when the wheel has turned.
+Slice 0 is centered straight up when the wheel has not turned.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>screenAngle</code> - the angle on the screen, 0 is straight up, clockwise</dd>
+<dd><code>rotation</code> - how far the wheel has turned, in degrees clockwise</dd>
+<dt>Returns:</dt>
+<dd>the index of the slice</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="legendEntry(int,boolean)">
+<h3>legendEntry</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">legendEntry</span><wbr><span class="parameters">(int&nbsp;index,
+ boolean&nbsp;marked)</span></div>
+<div class="block">Builds one line of the legend shown to the right of the wheel:
+the color of a slice, its prize, and an arrow if the pointer is on it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>index</code> - the slice index</dd>
+<dd><code>marked</code> - whether the pointer is on this slice now</dd>
+<dt>Returns:</dt>
+<dd>the text of the legend line</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="printLegend()">
+<h3>printLegend</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">printLegend</span>()</div>
+<div class="block">Prints every slice in two lines of four. Used when colors are turned off,
+because then the wheel itself is not drawn.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="printConfetti()">
+<h3>printConfetti</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">printConfetti</span>()</div>
+<div class="block">Prints two lines of colored confetti under the wheel.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="canAnimate()">
+<h3>canAnimate</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canAnimate</span>()</div>
+<div class="block">Tells whether the console understands color and cursor codes.
+The same switch as the colors is used: NO_COLOR turns both off.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><code>true</code> if the wheel can be drawn and animated</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="esc(java.lang.String)">
+<h3>esc</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">esc</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;code)</span></div>
+<div class="block">Returns an ANSI color code, or nothing if colors are turned off.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>code</code> - the numbers of the code, for example "1;93"</dd>
+<dt>Returns:</dt>
+<dd>the escape sequence or an empty text</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="clearLine()">
+<h3>clearLine</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">clearLine</span>()</div>
+<div class="block">Returns the code that clears the current console line, or nothing if
+cursor codes are turned off.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the clear-line code or an empty text</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="center(java.lang.String,int,int)">
+<h3>center</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">center</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+ int&nbsp;width,
+ int&nbsp;visibleLength)</span></div>
+<div class="block">Centers a text in a field. The visible length is given separately,
+because color codes take characters but no room on the screen.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>text</code> - the text, possibly with color codes</dd>
+<dd><code>width</code> - the width of the field</dd>
+<dd><code>visibleLength</code> - the number of characters the text takes on the screen</dd>
+<dt>Returns:</dt>
+<dd>the text with spaces on both sides</dd>
 </dl>
 </div>
 </section>
@@ -328,11 +893,10 @@ Errors are shown as messages; they never stop the application.</div>
 <h3>sleep</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sleep</span><wbr><span class="parameters">(int&nbsp;millis)</span></div>
-<div class="block">Waits for the given time. If the thread is interrupted, the wait ends early
-and the interrupt flag is restored.</div>
+<div class="block">Waits for the given time; an interruption only ends the wait early.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>millis</code> - how long to wait, in milliseconds</dd>
+<dd><code>millis</code> - the time to wait in milliseconds</dd>
 </dl>
 </div>
 </section>

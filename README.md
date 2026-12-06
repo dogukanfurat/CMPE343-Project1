@@ -56,12 +56,11 @@ This project is an e-commerce application written in Java and using a MySQL data
 
 ## Step-by-Step Instructions to Run
 
-### Step 1 – **Clone the repository.**
+### Step 1 – **Unzip the project**
 
-```bash
-git clone https://github.com/dogukanfurat/CMPE343-Project1.git
-cd CMPE343-Project1
-```
+`unzip Group22_Project1.zip -d CMPE343-Project1`
+
+`cd CMPE343-Project1`
 
 ### Step 2 - **Ensure the MySQL service is running:**
 
